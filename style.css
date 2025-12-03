@@ -1,0 +1,148 @@
+.profil{
+    display: flex;
+    gap: 100px}
+
+
+.section{
+    display: flex;
+    gap: 100px;
+    
+    margin-left: 100px;
+    text-justify: auto;
+    
+    
+    
+    
+}
+.pro{color: violet;}
+.bk{margin-right: 20px; color: violet;}
+.icon{width: 10px;}
+
+
+
+
+
+
+
+.service{
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+    margin: 20px;
+    gap: 50px;
+    
+}
+.imgs{width: 3em;}
+strong{color: white;}
+.a{
+    display: flex;
+    gap: 5px;
+    margin-left: 50px;
+}
+img{
+    width: 200px;
+}
+.b{
+    display: flex;
+    gap: 50px;
+    margin-top: 3px;
+    width: 250px; margin-left: 50px;
+}
+.t{
+    display: flex}
+    .nav{
+        display: flex;
+        
+        gap: 60px;
+    padding-right: 6px;
+        background-color: orange;
+    margin-right: 100px; position: relative;right: 90px;}
+        
+    a{color: white;
+    }
+    
+    
+
+    .imga{margin-top: 100px;
+        position: relative; right: 500px; top: 30px;
+        width: 200px ;
+        border-radius: 100px;
+        animation: mymove 5s infinite;
+        box-shadow: 20px 10px 1px 1px orange;
+               
+    
+        
+    }
+    @keyframes mymove {
+  50% {padding-top: 10px;}}
+  .icon{
+    position: relative;left: 500px;
+    
+  }
+    
+    
+    
+    .creative{margin-top: 50px; margin-left: -50px; 
+    font-size: 20px;
+}
+    .button{
+        display: inline-block ;
+        color: orange;
+        padding: 10px;
+        margin-top: 80px; margin-left: 50px;
+        border: 1px solid violet ;
+            
+    }
+    .moi{margin-left: 100px; margin-top: 100px;
+    font-size: 20px;
+background-color: orange; padding-bottom: 50px;}
+    .competences{display: flex; margin-left: 50px;
+    gap: 300px;}
+    .h2{text-align: center; color: violet; 
+    }
+    .p{text-align: center;}
+    .m{color: white; font-size: 2em;
+    }
+    span{color: violet;}
+    
+
+    .prince{
+        margin-left: 100px; margin-top: 10px;
+        background-color: orange; padding: 20px;
+        ;
+       
+    }
+   
+
+    .me{text-align: center;}
+
+
+
+    .justin{margin-left: 100px;
+    padding-top: 50px;
+    margin-top: 10px;
+background-color: rgb(165, 126, 163);
+    }
+
+
+.adi{
+    margin-left:100px ;
+}
+
+
+
+.bot{margin-left: 100px;
+background-color: orange;
+padding:20px ;}
+.n{color: orange;}
+.t{display: flex;
+gap: 20px; color: orange;
+}
+    
+    
+
+    
+
+    
+    
+
