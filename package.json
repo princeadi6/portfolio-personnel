@@ -1,0 +1,35 @@
+{
+  "name": "portfolio-personnel",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "seed": "node generate-samples.js && node generate-images.js && node generate-infra-images.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/princeadi6/portfolio-personnel.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/princeadi6/portfolio-personnel/issues"
+  },
+  "homepage": "https://github.com/princeadi6/portfolio-personnel#readme",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.4.0",
+    "pdfkit": "^0.20.2",
+    "uuid": "^14.0.2",
+    "xlsx": "^0.18.5"
+  }
+}

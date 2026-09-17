@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0f2b5c" />
+      <stop offset="60%" stop-color="#1e3a8a" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+    <linearGradient id="bldgGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+  </defs>
+  <!-- Sky -->
+  <rect width="800" height="500" fill="url(#skyGrad)" />
+  <!-- Sun/Glow -->
+  <circle cx="700" cy="90" r="60" fill="#fef08a" opacity="0.3" />
+  <circle cx="700" cy="90" r="40" fill="#fef08a" opacity="0.6" />
+  <!-- Distant Trees & Hills -->
+  <path d="M 0,380 Q 200,350 400,370 Q 600,350 800,380 L 800,500 L 0,500 Z" fill="#047857" opacity="0.4" />
+  <path d="M 0,400 Q 250,380 500,410 Q 650,390 800,420 L 800,500 L 0,500 Z" fill="#059669" />
+
+  <!-- Modern Main Academic Building -->
+  <rect x="180" y="200" width="440" height="220" rx="8" fill="url(#bldgGrad)" stroke="#0f2b5c" stroke-width="2" />
+  <!-- Modern Glass Columns & Windows -->
+  <rect x="200" y="220" width="60" height="40" rx="4" fill="#38bdf8" opacity="0.8" />
+  <rect x="280" y="220" width="60" height="40" rx="4" fill="#38bdf8" opacity="0.8" />
+  <rect x="360" y="220" width="80" height="40" rx="4" fill="#38bdf8" opacity="0.8" />
+  <rect x="460" y="220" width="60" height="40" rx="4" fill="#38bdf8" opacity="0.8" />
+  <rect x="540" y="220" width="60" height="40" rx="4" fill="#38bdf8" opacity="0.8" />
+
+  <rect x="200" y="280" width="60" height="40" rx="4" fill="#38bdf8" opacity="0.8" />
+  <rect x="280" y="280" width="60" height="40" rx="4" fill="#38bdf8" opacity="0.8" />
+  <rect x="360" y="280" width="80" height="40" rx="4" fill="#38bdf8" opacity="0.8" />
+  <rect x="460" y="280" width="60" height="40" rx="4" fill="#38bdf8" opacity="0.8" />
+  <rect x="540" y="280" width="60" height="40" rx="4" fill="#38bdf8" opacity="0.8" />
+
+  <!-- Entrance Portico & Pillars -->
+  <rect x="350" y="340" width="100" height="80" fill="#0f2b5c" rx="4" />
+  <rect x="370" y="360" width="60" height="60" fill="#f8fafc" />
+  <polygon points="330,200 400,150 470,200" fill="#0f2b5c" />
+  <!-- School Name Plaque -->
+  <rect x="300" y="175" width="200" height="20" rx="3" fill="#fbbf24" />
+  <text x="400" y="189" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#0f2b5c" text-anchor="middle">LYCÉE D'EXCELLENCE MANDELA</text>
+
+  <!-- Flagpole -->
+  <line x1="120" y1="180" x2="120" y2="420" stroke="#94a3b8" stroke-width="4" />
+  <rect x="120" y="180" width="50" height="30" fill="#f97316" />
+  <rect x="120" y="190" width="50" height="10" fill="#ffffff" />
+  <rect x="120" y="200" width="50" height="10" fill="#16a34a" />
+
+  <!-- Courtyard & Path -->
+  <polygon points="350,420 450,420 550,500 250,500" fill="#e2e8f0" />
+  <!-- Trees -->
+  <circle cx="100" cy="380" r="35" fill="#15803d" />
+  <circle cx="140" cy="390" r="28" fill="#16a34a" />
+  <circle cx="680" cy="380" r="40" fill="#15803d" />
+  <circle cx="730" cy="395" r="30" fill="#16a34a" />
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+  <defs>
+    <linearGradient id="crestGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f2b5c" />
+      <stop offset="100%" stop-color="#1e3a8a" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+  </defs>
+  <!-- Shield Outline -->
+  <path d="M 150,20 C 230,20 270,40 270,110 C 270,200 150,280 150,280 C 150,280 30,200 30,110 C 30,40 70,20 150,20 Z" fill="url(#crestGrad)" stroke="url(#goldGrad)" stroke-width="8" />
+  <!-- Inner Shield -->
+  <path d="M 150,35 C 220,35 255,52 255,112 C 255,190 150,260 150,260 C 150,260 45,190 45,112 C 45,52 80,35 150,35 Z" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="4,4" />
+  
+  <!-- Open Book Symbol (Knowledge) -->
+  <path d="M 150,140 C 130,125 90,125 70,135 L 70,195 C 90,185 130,185 150,200 C 170,185 210,185 230,195 L 230,135 C 210,125 170,125 150,140 Z" fill="#ffffff" />
+  <line x1="150" y1="140" x2="150" y2="200" stroke="#0f2b5c" stroke-width="3" />
+  
+  <!-- Torch of Wisdom -->
+  <path d="M 140,80 L 160,80 L 155,115 L 145,115 Z" fill="url(#goldGrad)" />
+  <!-- Flame -->
+  <path d="M 150,50 C 160,62 165,72 155,80 C 145,72 140,62 150,50 Z" fill="#ef4444" />
+  <path d="M 150,55 C 155,64 158,72 152,78 C 147,72 145,64 150,55 Z" fill="#fbbf24" />
+  
+  <!-- Laurel Leaves -->
+  <circle cx="105" cy="95" r="7" fill="url(#goldGrad)" />
+  <circle cx="95" cy="115" r="6" fill="url(#goldGrad)" />
+  <circle cx="195" cy="95" r="7" fill="url(#goldGrad)" />
+  <circle cx="205" cy="115" r="6" fill="url(#goldGrad)" />
+
+  <!-- Stars -->
+  <polygon points="150,215 153,222 160,223 155,228 156,235 150,231 144,235 145,228 140,223 147,222" fill="url(#goldGrad)" />
+  <polygon points="120,218 122,223 128,224 123,228 124,234 120,231 116,234 117,228 112,224 118,223" fill="url(#goldGrad)" />
+  <polygon points="180,218 182,223 188,224 183,228 184,234 180,231 176,234 177,228 172,224 178,223" fill="url(#goldGrad)" />
+</svg>
