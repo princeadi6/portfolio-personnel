@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="cdiBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4338ca" />
+      <stop offset="100%" stop-color="#1e1b4b" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" rx="12" fill="url(#cdiBg)" />
+  <!-- Bookshelves & Books -->
+  <rect x="80" y="100" width="440" height="20" fill="#d97706" rx="3" />
+  <rect x="80" y="200" width="440" height="20" fill="#d97706" rx="3" />
+  <rect x="80" y="300" width="440" height="20" fill="#d97706" rx="3" />
+  
+  <!-- Row 1 Books -->
+  <rect x="100" y="50" width="22" height="50" fill="#ef4444" rx="2" />
+  <rect x="125" y="40" width="26" height="60" fill="#3b82f6" rx="2" />
+  <rect x="154" y="45" width="20" height="55" fill="#10b981" rx="2" />
+  <rect x="177" y="35" width="30" height="65" fill="#f59e0b" rx="2" />
+  <rect x="210" y="50" width="24" height="50" fill="#8b5cf6" rx="2" />
+  <rect x="350" y="45" width="28" height="55" fill="#06b6d4" rx="2" />
+  <rect x="381" y="40" width="22" height="60" fill="#ec4899" rx="2" />
+  <rect x="406" y="52" width="26" height="48" fill="#10b981" rx="2" />
+
+  <!-- Row 2 Books -->
+  <rect x="100" y="145" width="30" height="55" fill="#3b82f6" rx="2" />
+  <rect x="133" y="140" width="24" height="60" fill="#f59e0b" rx="2" />
+  <rect x="160" y="150" width="28" height="50" fill="#ef4444" rx="2" />
+  <rect x="300" y="140" width="35" height="60" fill="#8b5cf6" rx="2" />
+  <rect x="338" y="145" width="25" height="55" fill="#10b981" rx="2" />
+  <rect x="366" y="135" width="30" height="65" fill="#06b6d4" rx="2" />
+
+  <!-- Study Table & Lamp -->
+  <rect x="220" y="250" width="160" height="15" fill="#cbd5e1" rx="2" />
+  <line x1="240" y1="265" x2="240" y2="300" stroke="#94a3b8" stroke-width="6" />
+  <line x1="360" y1="265" x2="360" y2="300" stroke="#94a3b8" stroke-width="6" />
+  <!-- Open Book on Table -->
+  <path d="M 280,248 C 290,243 300,243 300,248 C 300,243 310,243 320,248 L 320,240 C 310,235 300,235 300,240 C 300,235 290,235 280,240 Z" fill="#ffffff" />
+  <text x="300" y="360" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="middle">CDI &amp; Médiathèque Numérique</text>
+</svg>

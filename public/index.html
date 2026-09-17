@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lycée d'Excellence Nelson Mandela - Portail Officiel & Inscriptions en Ligne</title>
+  
+  <!-- Fonts: Plus Jakarta Sans & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            heading: ['"Outfit"', 'sans-serif']
+          },
+          colors: {
+            navy: {
+              900: '#09172f',
+              800: '#0f2b5c',
+              700: '#1e3a8a',
+              600: '#2563eb'
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- FontAwesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Chart.js for Admin Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Leaflet CSS & JS for Interactive Maps -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="/css/custom.css">
+</head>
+<body class="min-h-full flex flex-col bg-slate-50 text-slate-800 antialiased selection:bg-amber-400 selection:text-navy-900">
+
+  <!-- ======================================================== -->
+  <!-- TOAST NOTIFICATION CONTAINER                             -->
+  <!-- ======================================================== -->
+  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col items-end pointer-events-none"></div>
+
+  <!-- ======================================================== -->
+  <!-- TOPBAR INFO BANNER                                       -->
+  <!-- ======================================================== -->
+  <div class="bg-navy-900 text-slate-200 text-xs py-2 px-4 border-b border-white/10 hidden md:block">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <div class="flex items-center space-x-6">
+        <span class="flex items-center"><i class="fas fa-map-marker-alt text-amber-400 mr-2"></i> <span class="school-address-text">Avenue de l’Excellence Académique, BP 4580</span></span>
+        <span class="flex items-center"><i class="fas fa-phone-alt text-amber-400 mr-2"></i> <span class="school-phone-text">+225 27 22 45 67 89</span></span>
+        <span class="flex items-center"><i class="fas fa-envelope text-amber-400 mr-2"></i> <span class="school-email-text">contact@lycee-mandela.edu</span></span>
+      </div>
+      <div class="flex items-center space-x-4">
+        <span class="text-amber-400 font-semibold flex items-center"><i class="fas fa-circle text-[8px] mr-1.5 animate-pulse text-emerald-400"></i> Rentrée 2026-2027</span>
+        <button data-route="tracking" class="hover:text-amber-400 transition-colors font-medium"><i class="fas fa-search mr-1"></i> Suivi Dossier</button>
+        <span class="text-slate-600">|</span>
+        <button data-route="admin" class="hover:text-amber-400 transition-colors font-medium flex items-center gap-1"><i class="fas fa-lock text-amber-400 text-xs"></i> Espace Administration</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MAIN NAVIGATION HEADER                                   -->
+  <!-- ======================================================== -->
+  <header class="sticky top-0 z-40 glass-nav shadow-lg border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo & School Brand -->
+        <a href="#home" data-route="home" class="flex items-center space-x-3.5 group">
+          <img src="/images/logo.svg" alt="Logo Lycée" class="w-12 h-12 md:w-14 md:h-14 transform group-hover:scale-105 transition-transform" />
+          <div>
+            <div class="text-lg md:text-xl font-heading font-black tracking-tight text-white leading-tight">
+              LYCÉE D'EXCELLENCE
+            </div>
+            <div class="text-xs md:text-sm font-bold text-amber-400 tracking-wider">
+              NELSON MANDELA
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Menu -->
+        <nav class="hidden lg:flex items-center space-x-1">
+          <button data-route="home" class="nav-item px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-amber-400">
+            <i class="fas fa-home text-xs mr-1.5"></i> Accueil
+          </button>
+          <button data-route="about" class="nav-item px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-slate-200 hover:text-white hover:bg-white/10">
+            <i class="fas fa-school text-xs mr-1.5"></i> À Propos
+          </button>
+          <button data-route="register" class="nav-item px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-slate-200 hover:text-white hover:bg-white/10">
+            <i class="fas fa-user-plus text-xs mr-1.5"></i> Inscription en Ligne
+          </button>
+          <button data-route="tracking" class="nav-item px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-slate-200 hover:text-white hover:bg-white/10">
+            <i class="fas fa-magnifying-glass-chart text-xs mr-1.5"></i> Suivi de Dossier
+          </button>
+          <button data-route="contact" class="nav-item px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-slate-200 hover:text-white hover:bg-white/10">
+            <i class="fas fa-envelope text-xs mr-1.5"></i> Contact
+          </button>
+        </nav>
+
+        <!-- CTA & Admin Quick Access -->
+        <div class="hidden lg:flex items-center space-x-3">
+          <button data-route="register" class="cta-pulse px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-navy-900 font-bold text-sm shadow-lg shadow-amber-500/20 transform hover:-translate-y-0.5 transition-all flex items-center gap-2">
+            <i class="fas fa-file-signature"></i> S'INSCRIRE MAINTENANT
+          </button>
+          <button data-route="admin" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 hover:text-amber-400 transition-all border border-white/10" title="Accès Administration">
+            <i class="fas fa-user-shield text-base"></i>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Toggle Button -->
+        <div class="lg:hidden flex items-center space-x-2">
+          <button data-route="register" class="px-3 py-1.5 rounded-lg bg-amber-400 text-navy-900 font-bold text-xs">
+            S'inscrire
+          </button>
+          <button id="mobile-menu-btn" class="p-2 rounded-lg text-white hover:bg-white/10">
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-navy-900 border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
+      <div class="flex justify-end pt-2">
+        <button id="close-mobile-menu" class="text-slate-400 hover:text-white"><i class="fas fa-times text-lg"></i></button>
+      </div>
+      <button data-route="home" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-white/10 flex items-center gap-3">
+        <i class="fas fa-home text-amber-400 w-5"></i> Accueil
+      </button>
+      <button data-route="about" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-white/10 flex items-center gap-3">
+        <i class="fas fa-school text-amber-400 w-5"></i> À Propos du Lycée
+      </button>
+      <button data-route="register" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-white/10 flex items-center gap-3">
+        <i class="fas fa-file-signature text-amber-400 w-5"></i> Formulaire d'Inscription
+      </button>
+      <button data-route="tracking" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-white/10 flex items-center gap-3">
+        <i class="fas fa-magnifying-glass-chart text-amber-400 w-5"></i> Suivi de Dossier
+      </button>
+      <button data-route="contact" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-white/10 flex items-center gap-3">
+        <i class="fas fa-envelope text-amber-400 w-5"></i> Contact & Accès
+      </button>
+      <button data-route="admin" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold text-amber-400 hover:bg-white/10 flex items-center gap-3 border-t border-white/10 pt-4">
+        <i class="fas fa-user-shield text-amber-400 w-5"></i> Espace Administration
+      </button>
+    </div>
+  </header>
+
+  <!-- ======================================================== -->
+  <!-- MAIN CONTENT CONTAINER                                   -->
+  <!-- ======================================================== -->
+  <main class="flex-grow">
+
+    <!-- ======================================================== -->
+    <!-- 1. PAGE ACCUEIL (HOME)                                   -->
+    <!-- ======================================================== -->
+    <div id="page-home" class="page-container">
+
+      <!-- Hero Section -->
+      <section class="relative bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 text-white overflow-hidden py-16 lg:py-24">
+        <div class="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-wider">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                Inscriptions Ouvertes 2026-2027
+              </div>
+
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-black leading-tight tracking-tight">
+                L'Excellence Académique au Service de Votre <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500">Avenir</span>
+              </h1>
+
+              <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl font-normal">
+                Bienvenue au <strong class="text-white">Lycée d'Excellence Nelson Mandela</strong>. Nous offrons un cadre d'études moderne, un corps professoral d'élite et un encadrement rigoureux pour hisser nos élèves vers les meilleures filières universitaires et grandes écoles.
+              </p>
+
+              <!-- Action Buttons -->
+              <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                <button data-route="register" class="w-full sm:w-auto cta-pulse px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-navy-900 font-heading font-black text-base shadow-xl shadow-amber-500/25 transform hover:-translate-y-1 transition-all flex items-center justify-center gap-3">
+                  <i class="fas fa-file-pen text-lg"></i>
+                  <span>S'INSCRIRE MAINTENANT</span>
+                </button>
+                <button data-route="tracking" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-base border border-white/20 transition-all flex items-center justify-center gap-2">
+                  <i class="fas fa-magnifying-glass text-amber-400"></i>
+                  <span>Suivre mon dossier</span>
+                </button>
+              </div>
+
+              <!-- Key Features Pill List -->
+              <div class="pt-6 grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs text-slate-300">
+                <div class="flex items-center gap-2"><i class="fas fa-check-circle text-amber-400"></i> Séries S, L, SES, STI2D</div>
+                <div class="flex items-center gap-2"><i class="fas fa-check-circle text-amber-400"></i> Laboratoires & CDI</div>
+                <div class="flex items-center gap-2"><i class="fas fa-check-circle text-amber-400"></i> Internat & Cantine</div>
+              </div>
+            </div>
+
+            <!-- Campus Image Preview / Visual Card -->
+            <div class="lg:col-span-5">
+              <div class="relative mx-auto max-w-md lg:max-w-none">
+                <div class="absolute -inset-1.5 bg-gradient-to-r from-amber-400 to-blue-600 rounded-3xl blur-lg opacity-40"></div>
+                <div class="relative bg-navy-800 rounded-3xl p-3 shadow-2xl border border-white/20">
+                  <img src="/images/campus-hero.svg" alt="Campus du Lycée" class="w-full h-64 sm:h-80 object-cover rounded-2xl" />
+                  
+                  <!-- Floating Badge -->
+                  <div class="absolute -bottom-5 -left-5 bg-white text-navy-900 p-4 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-3 hidden sm:flex">
+                    <div class="w-12 h-12 rounded-xl bg-amber-400 flex items-center justify-center text-navy-900 text-xl font-black">
+                      <i class="fas fa-trophy"></i>
+                    </div>
+                    <div>
+                      <div class="text-xs text-slate-500 font-bold uppercase">Résultats Bac 2026</div>
+                      <div class="text-lg font-heading font-black text-navy-900">98.6% de Réussite</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Registration Countdown & Dates Limites Section -->
+      <section class="bg-navy-900 text-white py-8 border-y border-amber-400/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+            
+            <div class="text-center lg:text-left">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-400 mb-1">
+                <i class="fas fa-calendar-xmark text-sm"></i> Calendrier des Admissions
+              </span>
+              <h3 class="text-xl sm:text-2xl font-heading font-bold">
+                Date Limite de Dépôt des Dossiers : <span class="text-amber-400">15 Octobre 2026</span>
+              </h3>
+              <p class="text-xs text-slate-300">Les dossiers reçus après cette date seront placés en liste d'attente sous réserve de places disponibles.</p>
+            </div>
+
+            <!-- Countdown Timer Blocks -->
+            <div class="flex items-center gap-3 text-center">
+              <div class="bg-navy-800 border border-amber-400/40 rounded-xl px-4 py-3 min-w-[70px]">
+                <div id="cd-days" class="text-2xl sm:text-3xl font-heading font-black text-amber-400">28</div>
+                <div class="text-[10px] uppercase font-bold text-slate-300">Jours</div>
+              </div>
+              <div class="text-xl font-bold text-amber-400">:</div>
+              <div class="bg-navy-800 border border-amber-400/40 rounded-xl px-4 py-3 min-w-[70px]">
+                <div id="cd-hours" class="text-2xl sm:text-3xl font-heading font-black text-amber-400">14</div>
+                <div class="text-[10px] uppercase font-bold text-slate-300">Heures</div>
+              </div>
+              <div class="text-xl font-bold text-amber-400">:</div>
+              <div class="bg-navy-800 border border-amber-400/40 rounded-xl px-4 py-3 min-w-[70px]">
+                <div id="cd-minutes" class="text-2xl sm:text-3xl font-heading font-black text-amber-400">35</div>
+                <div class="text-[10px] uppercase font-bold text-slate-300">Minutes</div>
+              </div>
+              <div class="text-xl font-bold text-amber-400">:</div>
+              <div class="bg-navy-800 border border-amber-400/40 rounded-xl px-4 py-3 min-w-[70px]">
+                <div id="cd-seconds" class="text-2xl sm:text-3xl font-heading font-black text-amber-400">50</div>
+                <div class="text-[10px] uppercase font-bold text-slate-300">Sec</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Key Performance Statistics -->
+      <section class="py-12 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+            
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-lg transition-shadow">
+              <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-blue-100 text-blue-900 flex items-center justify-center text-xl">
+                <i class="fas fa-award"></i>
+              </div>
+              <div class="text-3xl lg:text-4xl font-heading font-black text-navy-900 mb-1">98.6%</div>
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Taux Réussite Bac</div>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-lg transition-shadow">
+              <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center text-xl">
+                <i class="fas fa-user-graduate"></i>
+              </div>
+              <div class="text-3xl lg:text-4xl font-heading font-black text-navy-900 mb-1">+1 450</div>
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Élèves Inscrits</div>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-lg transition-shadow">
+              <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-emerald-100 text-emerald-900 flex items-center justify-center text-xl">
+                <i class="fas fa-chalkboard-user"></i>
+              </div>
+              <div class="text-3xl lg:text-4xl font-heading font-black text-navy-900 mb-1">85</div>
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Enseignants Agrégés</div>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-lg transition-shadow">
+              <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-purple-100 text-purple-900 flex items-center justify-center text-xl">
+                <i class="fas fa-flask"></i>
+              </div>
+              <div class="text-3xl lg:text-4xl font-heading font-black text-navy-900 mb-1">100%</div>
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Salles Multimédia & Lab</div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Message du Proviseur -->
+      <section class="py-16 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="bg-white rounded-3xl p-8 lg:p-12 shadow-xl border border-slate-200">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              
+              <!-- Photo Proviseur -->
+              <div class="lg:col-span-4 text-center">
+                <div class="relative inline-block">
+                  <div class="absolute -inset-2 bg-gradient-to-tr from-navy-800 to-amber-400 rounded-3xl blur-sm opacity-60"></div>
+                  <img src="/images/proviseur.svg" alt="Dr. Amadou Koné, Proviseur" class="relative w-52 h-52 lg:w-64 lg:h-64 rounded-2xl object-cover shadow-2xl mx-auto border-4 border-white" />
+                </div>
+                <h3 class="text-xl font-heading font-black text-navy-900 mt-4">Dr. Amadou KONÉ</h3>
+                <p class="text-xs font-bold text-amber-600 uppercase tracking-wider">Proviseur du Lycée • Chevalier des Palmes Académiques</p>
+              </div>
+
+              <!-- Text Message -->
+              <div class="lg:col-span-8 space-y-4">
+                <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 px-3 py-1 rounded-full border border-amber-200">
+                  <i class="fas fa-quote-left"></i> Mot de la Direction
+                </div>
+
+                <h2 class="text-2xl sm:text-3xl font-heading font-black text-navy-900">
+                  "Exiger le meilleur pour révéler chaque talent"
+                </h2>
+
+                <p class="text-slate-700 text-sm sm:text-base leading-relaxed font-medium">
+                  Chers parents, chers élèves,<br>
+                  C'est avec un immense honneur que nous vous accueillons au sein du Lycée d'Excellence Nelson Mandela. Notre mission est d'offrir à chaque jeune un environnement exigeant, bienveillant et innovant, capable de transformer sa curiosité en succès académique pérenne.
+                </p>
+
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                  Dans un monde en perpétuelle mutation, nous allions la rigueur des humanités classiques et des sciences fondamentales à l'apprentissage des technologies de pointe et à l'ouverture internationale. Rejoindre notre lycée, c'est choisir l'ambition, le travail et la réussite.
+                </p>
+
+                <div class="pt-4 flex items-center justify-between border-t border-slate-100">
+                  <div class="font-heading font-bold text-navy-900 text-sm">
+                    Discipline • Travail • Réussite
+                  </div>
+                  <button data-route="about" class="text-xs font-bold text-blue-900 hover:text-amber-600 flex items-center gap-1 transition-colors">
+                    En savoir plus sur notre projet éducatif <i class="fas fa-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Actualités & Annonces Importantes -->
+      <section class="py-16 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Vie de l'établissement</span>
+              <h2 class="text-2xl sm:text-3xl font-heading font-black text-navy-900 mt-1">
+                Actualités & Annonces Importantes
+              </h2>
+            </div>
+
+            <!-- Category Filters -->
+            <div class="flex flex-wrap gap-2">
+              <button data-cat="all" class="announcement-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-navy-800 text-white">
+                Toutes
+              </button>
+              <button data-cat="Inscriptions" class="announcement-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                Inscriptions
+              </button>
+              <button data-cat="Pédagogie" class="announcement-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                Pédagogie
+              </button>
+              <button data-cat="Événement" class="announcement-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                Événements
+              </button>
+              <button data-cat="Bourses" class="announcement-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                Bourses
+              </button>
+            </div>
+          </div>
+
+          <!-- Announcements Grid -->
+          <div id="announcements-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Rendered dynamically by HomeModule -->
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Filières / Formations Overview -->
+      <section class="py-16 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Formations d'Excellence</span>
+            <h2 class="text-2xl sm:text-3xl font-heading font-black text-navy-900 mt-1">
+              Des Cursus Conçus pour les Grandes Écoles
+            </h2>
+            <p class="text-slate-600 text-sm mt-2">
+              De la classe de Seconde à la Terminale, nous préparons nos élèves aux filières d'avenir avec un accompagnement méthodologique renforcé.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <!-- Filière S -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200 flex flex-col justify-between">
+              <div>
+                <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-900 flex items-center justify-center text-xl mb-4">
+                  <i class="fas fa-atom"></i>
+                </div>
+                <h3 class="text-lg font-bold text-navy-900 mb-2">Filière Scientifique (S)</h3>
+                <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                  Mathématiques pures, Physique-Chimie, SVT et Sciences Informatiques. Prépare aux écoles d'ingénieurs et à la médecine.
+                </p>
+              </div>
+              <button data-route="about" class="text-xs font-bold text-blue-900 hover:text-amber-600 flex items-center gap-1">
+                Découvrir le programme <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+
+            <!-- Filière L -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200 flex flex-col justify-between">
+              <div>
+                <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-900 flex items-center justify-center text-xl mb-4">
+                  <i class="fas fa-book-open-reader"></i>
+                </div>
+                <h3 class="text-lg font-bold text-navy-900 mb-2">Filière Littéraire (L)</h3>
+                <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                  Philosophie, Lettres, Sciences Politiques et 3 langues vivantes. Prépare aux facultés de Droit, Diplomatie et Journalisme.
+                </p>
+              </div>
+              <button data-route="about" class="text-xs font-bold text-blue-900 hover:text-amber-600 flex items-center gap-1">
+                Découvrir le programme <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+
+            <!-- Filière SES -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200 flex flex-col justify-between">
+              <div>
+                <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center text-xl mb-4">
+                  <i class="fas fa-chart-line"></i>
+                </div>
+                <h3 class="text-lg font-bold text-navy-900 mb-2">Sciences Éco & Sociales (SES)</h3>
+                <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                  Économie contemporaine, sociologie, gestion et maths financières. Prépare aux Écoles de Commerce et d'Audit.
+                </p>
+              </div>
+              <button data-route="about" class="text-xs font-bold text-blue-900 hover:text-amber-600 flex items-center gap-1">
+                Découvrir le programme <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+
+            <!-- Filière STI2D -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200 flex flex-col justify-between">
+              <div>
+                <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-900 flex items-center justify-center text-xl mb-4">
+                  <i class="fas fa-microchip"></i>
+                </div>
+                <h3 class="text-lg font-bold text-navy-900 mb-2">Sciences & Tech. (STI2D)</h3>
+                <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                  Systèmes d'information numérique, énergies renouvelables et robotique. Prépare aux filières technologiques d'élite.
+                </p>
+              </div>
+              <button data-route="about" class="text-xs font-bold text-blue-900 hover:text-amber-600 flex items-center gap-1">
+                Découvrir le programme <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom CTA Banner -->
+      <section class="py-16 bg-navy-900 text-white text-center relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 relative z-10 space-y-6">
+          <h2 class="text-2xl sm:text-4xl font-heading font-black">
+            Prêt à Offrir le Meilleur Avenir Scolaire à Votre Enfant ?
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">
+            Les places sont limitées afin de garantir des effectifs réduits et un encadrement sur mesure. Déposez votre candidature en ligne dès aujourd'hui.
+          </p>
+          <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button data-route="register" class="cta-pulse px-8 py-4 rounded-2xl bg-amber-400 hover:bg-amber-500 text-navy-900 font-heading font-black text-base shadow-2xl transition-all">
+              <i class="fas fa-file-signature mr-2"></i> COMMENCER L'INSCRIPTION EN LIGNE
+            </button>
+            <button data-route="contact" class="px-6 py-4 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/20 transition-all">
+              <i class="fas fa-headset mr-2"></i> Poser une question à l'accueil
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- 2. PAGE À PROPOS (ABOUT)                                 -->
+    <!-- ======================================================== -->
+    <div id="page-about" class="page-container hidden">
+
+      <!-- Header Banner -->
+      <section class="bg-gradient-to-r from-navy-900 to-navy-800 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center lg:text-left">
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Découvrir l'établissement</span>
+          <h1 class="text-3xl sm:text-4xl font-heading font-black mt-1">À Propos du Lycée d'Excellence Nelson Mandela</h1>
+          <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-3xl">
+            Fondé avec l'ambition d'incarner les plus hauts standards d'enseignement, notre lycée allie tradition académique, innovation pédagogique et valeurs civiques fortes.
+          </p>
+        </div>
+      </section>
+
+      <!-- Histoire, Mission, Vision -->
+      <section class="py-16 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <div class="p-8 rounded-3xl bg-slate-50 border border-slate-200">
+              <div class="w-14 h-14 rounded-2xl bg-blue-900 text-amber-400 flex items-center justify-center text-2xl mb-6 shadow-md">
+                <i class="fas fa-landmark"></i>
+              </div>
+              <h3 class="text-xl font-heading font-black text-navy-900 mb-3">Notre Histoire</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Créé en 2012 pour répondre au besoin d'un pôle d'excellence secondaire régional, le Lycée Nelson Mandela a formé plus de 5 000 bacheliers qui poursuivent aujourd'hui de brillantes carrières en médecine, en ingénierie, en magistrature et dans les affaires.
+              </p>
+            </div>
+
+            <div class="p-8 rounded-3xl bg-slate-50 border border-slate-200">
+              <div class="w-14 h-14 rounded-2xl bg-amber-500 text-navy-900 flex items-center justify-center text-2xl mb-6 shadow-md">
+                <i class="fas fa-bullseye"></i>
+              </div>
+              <h3 class="text-xl font-heading font-black text-navy-900 mb-3">Notre Mission</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Offrir à chaque élève un accompagnement individualisé, développer son esprit critique, sa capacité d'analyse scientifique et littéraire, et forger des citoyens responsables dotés d'un leadership positif et engagé.
+              </p>
+            </div>
+
+            <div class="p-8 rounded-3xl bg-slate-50 border border-slate-200">
+              <div class="w-14 h-14 rounded-2xl bg-emerald-700 text-white flex items-center justify-center text-2xl mb-6 shadow-md">
+                <i class="fas fa-compass"></i>
+              </div>
+              <h3 class="text-xl font-heading font-black text-navy-900 mb-3">Notre Vision</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Demeurer la référence éducative incontournable de la sous-région, en conjuguant les outils numériques modernes, l'apprentissage intensif des langues et la rigueur morale.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Les Filières Proposées (Interactive Explorer) -->
+      <section class="py-16 bg-slate-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div class="text-center max-w-3xl mx-auto mb-10">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Offre Pédagogique</span>
+            <h2 class="text-2xl sm:text-3xl font-heading font-black text-navy-900 mt-1">
+              Les Filières d'Enseignement Proposées
+            </h2>
+            <p class="text-slate-600 text-sm mt-2">
+              Cliquez sur une filière pour explorer les matières enseignées, le volume horaire et les débouchés universitaires.
+            </p>
+          </div>
+
+          <!-- Filière Tab Switchers -->
+          <div class="flex flex-wrap justify-center gap-3 mb-8">
+            <button data-stream="scientifique" class="stream-tab-btn px-6 py-3 rounded-2xl text-xs font-bold transition-all bg-navy-800 text-white shadow-md flex items-center gap-2">
+              <i class="fas fa-atom text-amber-400"></i> Filière Scientifique (S)
+            </button>
+            <button data-stream="litteraire" class="stream-tab-btn px-6 py-3 rounded-2xl text-xs font-bold transition-all bg-white text-slate-700 hover:bg-slate-100 flex items-center gap-2">
+              <i class="fas fa-book-open-reader text-purple-600"></i> Filière Littéraire (L)
+            </button>
+            <button data-stream="ses" class="stream-tab-btn px-6 py-3 rounded-2xl text-xs font-bold transition-all bg-white text-slate-700 hover:bg-slate-100 flex items-center gap-2">
+              <i class="fas fa-chart-line text-amber-600"></i> Sciences Éco & Sociales (SES)
+            </button>
+            <button data-stream="technique" class="stream-tab-btn px-6 py-3 rounded-2xl text-xs font-bold transition-all bg-white text-slate-700 hover:bg-slate-100 flex items-center gap-2">
+              <i class="fas fa-microchip text-emerald-600"></i> Sciences & Technologies (STI2D / STMG)
+            </button>
+          </div>
+
+          <!-- Dynamic Stream Details Container -->
+          <div id="stream-detail-content">
+            <!-- Rendered by AboutModule -->
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Les Infrastructures du Lycée (Interactive Tour) -->
+      <section class="py-16 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div class="text-center max-w-3xl mx-auto mb-10">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Cadre de Vie & Équipements</span>
+            <h2 class="text-2xl sm:text-3xl font-heading font-black text-navy-900 mt-1">
+              Des Infrastructures Modernes & Sécurisées
+            </h2>
+            <p class="text-slate-600 text-sm mt-2">
+              Un campus de 4 hectares doté des technologies les plus avancées pour apprendre et s'épanouir.
+            </p>
+          </div>
+
+          <!-- Infrastructure Tab Switchers -->
+          <div class="flex flex-wrap justify-center gap-2 mb-8">
+            <button data-infra="lab" class="infra-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all bg-navy-800 text-white">
+              <i class="fas fa-flask mr-1.5"></i> Laboratoires
+            </button>
+            <button data-infra="cdi" class="infra-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+              <i class="fas fa-book mr-1.5"></i> CDI & Médiathèque
+            </button>
+            <button data-infra="sport" class="infra-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+              <i class="fas fa-futbol mr-1.5"></i> Complexe Sportif
+            </button>
+            <button data-infra="info" class="infra-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+              <i class="fas fa-laptop-code mr-1.5"></i> Salles Informatiques
+            </button>
+            <button data-infra="internat" class="infra-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+              <i class="fas fa-bed mr-1.5"></i> Internat & Cantine
+            </button>
+          </div>
+
+          <!-- Infrastructure Active Detail -->
+          <div id="infra-detail-content">
+            <!-- Rendered by AboutModule -->
+          </div>
+
+        </div>
+      </section>
+
+      <!-- L'Équipe Pédagogique et de Direction -->
+      <section class="py-16 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Corps Professoral</span>
+            <h2 class="text-2xl sm:text-3xl font-heading font-black text-navy-900 mt-1">
+              Une Équipe Pédagogique d'Excellence
+            </h2>
+            <p class="text-slate-600 text-sm mt-2">
+              Des enseignants agrégés et certifiés, passionnés par la transmission du savoir et la réussite de chaque jeune.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <div class="bg-white rounded-2xl p-6 text-center border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+              <div class="w-20 h-20 rounded-2xl bg-navy-800 text-amber-400 flex items-center justify-center text-3xl font-bold mx-auto mb-4 border-2 border-amber-400">
+                AK
+              </div>
+              <h4 class="font-heading font-bold text-navy-900 text-base">Dr. Amadou KONÉ</h4>
+              <p class="text-xs font-bold text-amber-600 mb-2">Proviseur / Direction</p>
+              <p class="text-xs text-slate-500 leading-relaxed">Docteur ès Sciences Physiques, 24 ans d'expérience dans la direction d'établissements de prestige.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 text-center border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+              <div class="w-20 h-20 rounded-2xl bg-blue-900 text-white flex items-center justify-center text-3xl font-bold mx-auto mb-4 border-2 border-blue-400">
+                GB
+              </div>
+              <h4 class="font-heading font-bold text-navy-900 text-base">Mme Geneviève BAH</h4>
+              <p class="text-xs font-bold text-blue-700 mb-2">Censeur des Études</p>
+              <p class="text-xs text-slate-500 leading-relaxed">Agrégée de Lettres Modernes, responsable de la coordination pédagogique et des examens nationaux.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 text-center border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+              <div class="w-20 h-20 rounded-2xl bg-emerald-800 text-white flex items-center justify-center text-3xl font-bold mx-auto mb-4 border-2 border-emerald-400">
+                FY
+              </div>
+              <h4 class="font-heading font-bold text-navy-900 text-base">M. Fabrice YAO</h4>
+              <p class="text-xs font-bold text-emerald-700 mb-2">Directeur de la Vie Scolaire</p>
+              <p class="text-xs text-slate-500 leading-relaxed">Spécialiste de la psychologie de l'adolescent, garant de la discipline, de l'internat et du bien-être.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 text-center border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+              <div class="w-20 h-20 rounded-2xl bg-purple-900 text-white flex items-center justify-center text-3xl font-bold mx-auto mb-4 border-2 border-purple-400">
+                ST
+              </div>
+              <h4 class="font-heading font-bold text-navy-900 text-base">Mme Sarah TOURE</h4>
+              <p class="text-xs font-bold text-purple-700 mb-2">Conseillère d'Orientation</p>
+              <p class="text-xs text-slate-500 leading-relaxed">Accompagne les élèves dans le choix de leurs filières et la constitution de dossiers universitaires internationaux.</p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- 3. PAGE FORMULAIRE D'INSCRIPTION (REGISTER)              -->
+    <!-- ======================================================== -->
+    <div id="page-register" class="page-container hidden">
+
+      <!-- Registration Header -->
+      <section class="bg-gradient-to-r from-navy-900 via-navy-800 to-navy-700 text-white py-12">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">
+            <i class="fas fa-id-card"></i> Session d'Admission 2026-2027
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-heading font-black">Formulaire d'Inscription en Ligne</h1>
+          <p class="text-slate-300 text-xs sm:text-sm mt-2">
+            Remplissez soigneusement les 4 étapes ci-dessous. Un numéro de dossier unique vous sera attribué pour suivre l'état d'avancement de votre candidature.
+          </p>
+
+          <!-- Quick Auto-Fill Demo Button -->
+          <div class="mt-4">
+            <button type="button" id="reg-autofill-btn" class="px-4 py-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 text-amber-300 border border-amber-400/40 text-xs font-bold transition-all flex items-center gap-2 mx-auto">
+              <i class="fas fa-wand-magic-sparkles text-amber-400"></i> Remplir automatiquement avec des données de test
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Multi-step Wizard Container -->
+      <section class="py-12 bg-slate-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+
+          <!-- Step Indicators -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 mb-8">
+            <div class="flex items-center justify-between">
+              
+              <div id="step-indicator-1" class="step-item active">
+                <div class="step-circle">1</div>
+                <div class="text-[11px] font-bold text-slate-700 mt-2 text-center">Élève</div>
+              </div>
+
+              <div id="step-indicator-2" class="step-item">
+                <div class="step-circle">2</div>
+                <div class="text-[11px] font-bold text-slate-700 mt-2 text-center">Scolarité & Pièces</div>
+              </div>
+
+              <div id="step-indicator-3" class="step-item">
+                <div class="step-circle">3</div>
+                <div class="text-[11px] font-bold text-slate-700 mt-2 text-center">Parents / Tuteur</div>
+              </div>
+
+              <div id="step-indicator-4" class="step-item">
+                <div class="step-circle">4</div>
+                <div class="text-[11px] font-bold text-slate-700 mt-2 text-center">Paiement & Validation</div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- The Registration Form -->
+          <form id="registration-form" enctype="multipart/form-data" class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-200">
+            
+            <!-- Hidden constant fields -->
+            <input type="hidden" name="frais_inscription" value="25000" />
+
+            <!-- ============================================== -->
+            <!-- STEP 1 : INFORMATIONS DE L'ÉLÈVE               -->
+            <!-- ============================================== -->
+            <div id="reg-step-1" class="space-y-6">
+              <div class="border-b border-slate-100 pb-4">
+                <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">Étape 1 sur 4</span>
+                <h3 class="text-2xl font-heading font-black text-navy-900">Informations Personnelles de l'Élève</h3>
+                <p class="text-xs text-slate-500">Renseignez l'état civil officiel du candidat.</p>
+              </div>
+
+              <!-- Photo d'identité Upload & Preview -->
+              <div class="bg-slate-50 p-4 sm:p-6 rounded-2xl border border-slate-200">
+                <label class="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-3">
+                  Photo d'identité récente de l'élève (Fond blanc recommandé) *
+                </label>
+                
+                <div class="flex flex-col sm:flex-row items-center gap-6">
+                  <div class="w-24 h-24 rounded-2xl bg-slate-200 border-2 border-dashed border-slate-400 overflow-hidden flex items-center justify-center flex-shrink-0 relative shadow-inner">
+                    <img id="student-photo-preview" src="/uploads/default-avatar.png" alt="Aperçu Photo" class="w-full h-full object-cover" />
+                  </div>
+
+                  <div id="dropzone-photo" class="upload-dropzone flex-1 w-full p-4 rounded-2xl text-center border-dashed border-2">
+                    <input type="file" name="photo" id="file-photo" accept="image/*" class="hidden" />
+                    <div class="default-dropzone-text">
+                      <i class="fas fa-camera text-slate-400 text-2xl mb-1"></i>
+                      <p class="text-xs font-bold text-navy-900">Cliquez ou glissez une photo ici</p>
+                      <p class="text-[11px] text-slate-400">Format JPG, PNG (Max 5 Mo)</p>
+                    </div>
+                    <div class="file-preview-info hidden"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Form Fields Grid -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Nom de famille *</label>
+                  <input type="text" name="nom" id="reg-nom" required placeholder="Ex: KOUASSI" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm uppercase font-semibold focus:ring-2 focus:ring-navy-800 focus:border-navy-800" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Prénom(s) *</label>
+                  <input type="text" name="prenom" id="reg-prenom" required placeholder="Ex: Ahou Marie-Esther" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-navy-800 focus:border-navy-800" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Date de naissance *</label>
+                  <input type="date" name="date_naissance" id="reg-dob" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-800 focus:border-navy-800" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Lieu de naissance *</label>
+                  <input type="text" name="lieu_naissance" id="reg-pob" required placeholder="Ex: Abidjan, Cocody" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-800 focus:border-navy-800" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Sexe *</label>
+                  <select name="sexe" id="reg-sexe" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-800">
+                    <option value="M">Masculin (M)</option>
+                    <option value="F">Féminin (F)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Nationalité *</label>
+                  <input type="text" name="nationalite" id="reg-nationalite" value="Ivoirienne" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-800" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Numéro de téléphone de l'élève *</label>
+                  <input type="tel" name="telephone" id="reg-tel" required placeholder="Ex: +225 07 12 34 56 78" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-800" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Adresse Email de l'élève *</label>
+                  <input type="email" name="email" id="reg-email" required placeholder="Ex: eleve@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-800" />
+                </div>
+
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Adresse complète du domicile *</label>
+                  <input type="text" name="adresse" id="reg-adresse" required placeholder="Ex: Cocody Riviera 3, Villa 124, Abidjan" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-800" />
+                </div>
+              </div>
+            </div>
+
+            <!-- ============================================== -->
+            <!-- STEP 2 : INFORMATIONS SCOLAIRES & PIÈCES       -->
+            <!-- ============================================== -->
+            <div id="reg-step-2" class="space-y-6 hidden">
+              <div class="border-b border-slate-100 pb-4">
+                <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">Étape 2 sur 4</span>
+                <h3 class="text-2xl font-heading font-black text-navy-900">Parcours Scolaire & Pièces Justificatives</h3>
+                <p class="text-xs text-slate-500">Renseignez le niveau scolaire et joignez les documents requis (PDF ou image nette).</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Établissement d'origine (Année écoulée) *</label>
+                  <input type="text" name="etablissement_origine" id="reg-etablissement-origine" required placeholder="Ex: Collège Moderne Jean Delafosse" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-800" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Classe demandée *</label>
+                  <select name="classe_demandee" id="reg-classe" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-bold text-navy-900 focus:ring-2 focus:ring-navy-800">
+                    <option value="Seconde">Seconde</option>
+                    <option value="Première" selected>Première</option>
+                    <option value="Terminale">Terminale</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Filière / Série souhaitée *</label>
+                  <select name="filiere_souhaitee" id="reg-filiere" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold text-navy-900 focus:ring-2 focus:ring-navy-800">
+                    <!-- Loaded dynamically based on class -->
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Moyenne générale de l'année précédente (/20) *</label>
+                  <input type="number" name="moyenne_generale" id="reg-moyenne" step="0.01" min="0" max="20" required placeholder="Ex: 15.75" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-bold text-emerald-700 focus:ring-2 focus:ring-navy-800" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Redoublant(e) de la classe demandée ? *</label>
+                  <select name="redoublant" id="reg-redoublant" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-800">
+                    <option value="Non">Non</option>
+                    <option value="Oui">Oui</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Upload Documents 3 Cards -->
+              <div class="pt-4 space-y-4">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-navy-900 flex items-center gap-2">
+                  <i class="fas fa-file-arrow-up text-amber-500"></i> Téléversement des Pièces Justificatives Obligatoires
+                </h4>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <!-- 1. Bulletin -->
+                  <div class="upload-dropzone p-4 rounded-2xl text-center border-dashed border-2">
+                    <input type="file" name="bulletin" id="file-bulletin" accept=".pdf,image/*" class="hidden" />
+                    <div class="default-dropzone-text">
+                      <i class="fas fa-file-invoice text-red-500 text-2xl mb-1"></i>
+                      <p class="text-xs font-bold text-navy-900">Bulletin Scolaire (PDF/Img)</p>
+                      <p class="text-[10px] text-slate-400">Relevé de notes officiel</p>
+                    </div>
+                    <div class="file-preview-info hidden"></div>
+                  </div>
+
+                  <!-- 2. Acte de naissance -->
+                  <div class="upload-dropzone p-4 rounded-2xl text-center border-dashed border-2">
+                    <input type="file" name="acte_naissance" id="file-acte" accept=".pdf,image/*" class="hidden" />
+                    <div class="default-dropzone-text">
+                      <i class="fas fa-id-badge text-emerald-500 text-2xl mb-1"></i>
+                      <p class="text-xs font-bold text-navy-900">Extrait d'Acte de Naissance</p>
+                      <p class="text-[10px] text-slate-400">PDF ou scan lisible</p>
+                    </div>
+                    <div class="file-preview-info hidden"></div>
+                  </div>
+
+                  <!-- 3. Certificat de scolarité -->
+                  <div class="upload-dropzone p-4 rounded-2xl text-center border-dashed border-2">
+                    <input type="file" name="certificat_scolarite" id="file-certif" accept=".pdf,image/*" class="hidden" />
+                    <div class="default-dropzone-text">
+                      <i class="fas fa-certificate text-blue-500 text-2xl mb-1"></i>
+                      <p class="text-xs font-bold text-navy-900">Certificat de Scolarité</p>
+                      <p class="text-[10px] text-slate-400">Établissement précédent</p>
+                    </div>
+                    <div class="file-preview-info hidden"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ============================================== -->
+            <!-- STEP 3 : INFORMATIONS DU PARENT / TUTEUR       -->
+            <!-- ============================================== -->
+            <div id="reg-step-3" class="space-y-6 hidden">
+              <div class="border-b border-slate-100 pb-4">
+                <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">Étape 3 sur 4</span>
+                <h3 class="text-2xl font-heading font-black text-navy-900">Informations des Parents ou du Tuteur Légal</h3>
+                <p class="text-xs text-slate-500">Ces coordonnées seront utilisées pour le suivi scolaire et les notifications officielles.</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Nom et prénom du Père</label>
+                  <input type="text" name="nom_pere" id="reg-parent-pere" placeholder="Ex: KOUASSI Jean-Baptiste" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-800" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Nom et prénom de la Mère</label>
+                  <input type="text" name="nom_mere" id="reg-parent-mere" placeholder="Ex: KOUASSI Affoué Christine" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-800" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Nom du Tuteur Légal (si applicable)</label>
+                  <input type="text" name="nom_tuteur" id="reg-parent-tuteur" placeholder="Ex: Tuteur légal ou tuteur d'accueil" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-800" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Profession du parent / tuteur *</label>
+                  <input type="text" name="profession_parent" id="reg-parent-prof" required placeholder="Ex: Ingénieur Télécoms / Fonctionnaire" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-800" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Numéro de téléphone du parent *</label>
+                  <input type="tel" name="telephone_parent" id="reg-parent-tel" required placeholder="Ex: +225 05 12 34 56 78" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-800" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Adresse Email du parent *</label>
+                  <input type="email" name="email_parent" id="reg-parent-email" required placeholder="Ex: parent@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-800" />
+                </div>
+
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Adresse de résidence du parent *</label>
+                  <input type="text" name="adresse_parent" id="reg-parent-adresse" required placeholder="Ex: Cocody Riviera 3, Abidjan" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-800" />
+                </div>
+              </div>
+            </div>
+
+            <!-- ============================================== -->
+            <!-- STEP 4 : PAIEMENT & RÉCAPITULATIF FINAL        -->
+            <!-- ============================================== -->
+            <div id="reg-step-4" class="space-y-6 hidden">
+              <div class="border-b border-slate-100 pb-4">
+                <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">Étape 4 sur 4</span>
+                <h3 class="text-2xl font-heading font-black text-navy-900">Frais d'Inscription & Règlement</h3>
+                <p class="text-xs text-slate-500">Réglez les frais de traitement de dossier et validez votre soumission.</p>
+              </div>
+
+              <!-- Summary Card Preview -->
+              <div id="reg-summary-box"></div>
+
+              <!-- Frais D'inscription Card -->
+              <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-between">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Frais de dossier d'inscription</span>
+                  <div class="text-2xl font-heading font-black text-navy-900 registration-fee-text">25 000 FCFA</div>
+                </div>
+                <div class="text-right text-xs text-amber-800">
+                  <i class="fas fa-shield-check text-emerald-600 text-lg mr-1"></i> Paiement 100% Sécurisé
+                </div>
+              </div>
+
+              <!-- Mode de Paiement Choice -->
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-3">
+                  Sélectionnez le mode de règlement *
+                </label>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <label class="cursor-pointer border-2 border-slate-200 rounded-xl p-3 flex items-center gap-3 hover:border-amber-400 has-[:checked]:border-navy-800 has-[:checked]:bg-blue-50/40 transition-all">
+                    <input type="radio" name="mode_paiement" value="Orange Money" checked class="text-navy-800 focus:ring-navy-800" />
+                    <div>
+                      <div class="font-bold text-xs text-navy-900">Orange Money</div>
+                      <div class="text-[10px] text-slate-500">Paiement Mobile Instantané</div>
+                    </div>
+                  </label>
+
+                  <label class="cursor-pointer border-2 border-slate-200 rounded-xl p-3 flex items-center gap-3 hover:border-amber-400 has-[:checked]:border-navy-800 has-[:checked]:bg-blue-50/40 transition-all">
+                    <input type="radio" name="mode_paiement" value="MTN Mobile Money" class="text-navy-800 focus:ring-navy-800" />
+                    <div>
+                      <div class="font-bold text-xs text-navy-900">MTN MoMo</div>
+                      <div class="text-[10px] text-slate-500">Paiement Mobile Instantané</div>
+                    </div>
+                  </label>
+
+                  <label class="cursor-pointer border-2 border-slate-200 rounded-xl p-3 flex items-center gap-3 hover:border-amber-400 has-[:checked]:border-navy-800 has-[:checked]:bg-blue-50/40 transition-all">
+                    <input type="radio" name="mode_paiement" value="Wave" class="text-navy-800 focus:ring-navy-800" />
+                    <div>
+                      <div class="font-bold text-xs text-navy-900">Wave Transfert</div>
+                      <div class="text-[10px] text-slate-500">Sans frais de transaction</div>
+                    </div>
+                  </label>
+
+                  <label class="cursor-pointer border-2 border-slate-200 rounded-xl p-3 flex items-center gap-3 hover:border-amber-400 has-[:checked]:border-navy-800 has-[:checked]:bg-blue-50/40 transition-all">
+                    <input type="radio" name="mode_paiement" value="Virement bancaire" class="text-navy-800 focus:ring-navy-800" />
+                    <div>
+                      <div class="font-bold text-xs text-navy-900">Virement Bancaire</div>
+                      <div class="text-[10px] text-slate-500">RIB / IBAN du Lycée</div>
+                    </div>
+                  </label>
+
+                  <label class="cursor-pointer border-2 border-slate-200 rounded-xl p-3 flex items-center gap-3 hover:border-amber-400 has-[:checked]:border-navy-800 has-[:checked]:bg-blue-50/40 transition-all">
+                    <input type="radio" name="mode_paiement" value="Espèces (Secrétariat)" class="text-navy-800 focus:ring-navy-800" />
+                    <div>
+                      <div class="font-bold text-xs text-navy-900">Espèces au Guichet</div>
+                      <div class="text-[10px] text-slate-500">À la caisse du lycée</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Payment dynamic instructions box -->
+              <div id="payment-instructions"></div>
+
+              <!-- Transaction Reference & Receipt Upload -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Numéro de Référence de Transaction (SMS ou Virement)</label>
+                  <input type="text" name="reference_paiement" id="reg-ref-paiement" placeholder="Ex: OM-2026-984712" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-800" />
+                </div>
+
+                <div class="upload-dropzone p-3 rounded-2xl text-center border-dashed border-2">
+                  <input type="file" name="recu_paiement" id="file-recu" accept=".pdf,image/*" class="hidden" />
+                  <div class="default-dropzone-text">
+                    <i class="fas fa-receipt text-amber-500 text-xl mb-0.5"></i>
+                    <p class="text-xs font-bold text-navy-900">Reçu de Paiement (Capture ou PDF)</p>
+                    <p class="text-[10px] text-slate-400">Preuve de règlement</p>
+                  </div>
+                  <div class="file-preview-info hidden"></div>
+                </div>
+              </div>
+
+              <!-- Consent & Agreement -->
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-2">
+                <label class="flex items-start gap-2.5 cursor-pointer font-medium">
+                  <input type="checkbox" id="reg-agreement" required class="mt-0.5 rounded text-navy-800 focus:ring-navy-800" />
+                  <span>Je certifie sur l'honneur l'exactitude des informations fournies et j'accepte le règlement intérieur du Lycée d'Excellence Nelson Mandela.</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Form Wizard Navigation Buttons -->
+            <div class="pt-8 border-t border-slate-200 flex items-center justify-between">
+              <button type="button" id="reg-prev-btn" class="px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all hidden">
+                <i class="fas fa-arrow-left mr-1.5"></i> Étape précédente
+              </button>
+              
+              <div></div> <!-- Spacer -->
+
+              <button type="button" id="reg-next-btn" class="px-8 py-3.5 rounded-xl bg-navy-800 hover:bg-navy-900 text-white font-bold text-sm shadow-md transition-all flex items-center gap-2">
+                <span>Continuer</span> <i class="fas fa-arrow-right ml-1"></i>
+              </button>
+
+              <button type="submit" id="reg-submit-btn" class="cta-pulse px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-navy-900 font-heading font-black text-sm shadow-xl transition-all hidden flex items-center gap-2">
+                <i class="fas fa-paper-plane mr-1.5"></i> Soumettre ma candidature définitive
+              </button>
+            </div>
+
+          </form>
+
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- 4. PAGE SUIVI DE DOSSIER (TRACKING)                      -->
+    <!-- ======================================================== -->
+    <div id="page-tracking" class="page-container hidden">
+
+      <!-- Tracking Header Banner -->
+      <section class="bg-gradient-to-r from-navy-900 to-navy-800 text-white py-12">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Portail Élève & Famille</span>
+          <h1 class="text-3xl sm:text-4xl font-heading font-black mt-1">Suivi en Direct de Votre Dossier</h1>
+          <p class="text-slate-300 text-xs sm:text-sm mt-2">
+            Consultez instantanément la décision de la commission d'admission et téléchargez votre attestation officielle.
+          </p>
+        </div>
+      </section>
+
+      <section class="py-12 bg-slate-50 min-h-[500px]">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+
+          <!-- Search Box -->
+          <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-200 mb-8">
+            <form id="tracking-search-form" class="space-y-4">
+              <label class="block text-xs font-bold text-navy-900 uppercase tracking-wider">
+                Saisissez votre Numéro de Dossier Unique :
+              </label>
+
+              <div class="flex flex-col sm:flex-row gap-3">
+                <div class="relative flex-1">
+                  <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+                    <i class="fas fa-barcode"></i>
+                  </div>
+                  <input type="text" id="tracking-input" placeholder="Ex: LYC-2026-1042" class="w-full pl-11 pr-4 py-3.5 rounded-2xl border border-slate-300 font-mono font-bold text-base text-navy-900 uppercase focus:ring-2 focus:ring-navy-800 focus:border-navy-800" />
+                </div>
+                <button type="submit" class="px-8 py-3.5 rounded-2xl bg-navy-800 hover:bg-navy-900 text-amber-400 font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+                  <i class="fas fa-magnifying-glass"></i>
+                  <span>Consulter mon statut</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Quick Demo Test Buttons -->
+            <div class="pt-6 border-t border-slate-100 mt-6">
+              <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Exemples de démonstration instantanée :</div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-num="LYC-2026-1042" class="quick-track-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100">
+                  🟢 Tester Dossier Validé (LYC-2026-1042)
+                </button>
+                <button type="button" data-num="LYC-2026-1088" class="quick-track-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">
+                  🟡 Tester Dossier En attente (LYC-2026-1088)
+                </button>
+                <button type="button" data-num="LYC-2026-1125" class="quick-track-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-50 text-orange-800 border border-orange-200 hover:bg-orange-100">
+                  🟠 Tester Dossier Incomplet (LYC-2026-1125)
+                </button>
+                <button type="button" data-num="LYC-2026-1190" class="quick-track-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-red-50 text-red-800 border border-red-200 hover:bg-red-100">
+                  🔴 Tester Dossier Rejeté (LYC-2026-1190)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Loading State -->
+          <div id="tracking-loading" class="hidden text-center py-12">
+            <i class="fas fa-spinner fa-spin text-3xl text-navy-800 mb-2"></i>
+            <p class="text-sm font-semibold text-slate-600">Recherche de votre candidature en cours...</p>
+          </div>
+
+          <!-- Not Found State -->
+          <div id="tracking-not-found" class="hidden bg-white rounded-3xl p-8 shadow-md border border-red-200 text-center space-y-3">
+            <div class="w-14 h-14 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-2xl mx-auto">
+              <i class="fas fa-circle-exclamation"></i>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900">Aucun dossier trouvé pour le numéro "<span id="not-found-code"></span>"</h3>
+            <p class="text-xs text-slate-500 max-w-md mx-auto">
+              Veuillez vérifier l'exactitude des caractères (ex: LYC-2026-XXXX). Si vous venez de déposer votre dossier, un email de confirmation vous a été envoyé.
+            </p>
+          </div>
+
+          <!-- Tracking Results Container -->
+          <div id="tracking-result-container" class="hidden space-y-6">
+            
+            <!-- Dynamic Status Header & Timeline Box -->
+            <div id="track-status-box"></div>
+
+            <!-- Missing Document Upload Form (Shown only if status is 'Incomplet') -->
+            <div id="track-missing-doc-box" class="hidden bg-orange-50 border-2 border-orange-300 rounded-3xl p-6 sm:p-8 shadow-md">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-orange-500 text-white flex items-center justify-center text-xl">
+                  <i class="fas fa-cloud-arrow-up"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-heading font-black text-orange-900">Déposer la Pièce Manquante Demandée</h3>
+                  <p id="missing-doc-notice" class="text-xs text-orange-800 font-semibold"></p>
+                </div>
+              </div>
+
+              <form id="upload-missing-form" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-orange-900 mb-1">Type de document :</label>
+                    <select id="missing-doc-type" class="w-full px-3 py-2.5 rounded-xl border border-orange-300 text-xs font-semibold focus:ring-2 focus:ring-orange-500 bg-white">
+                      <option value="acte_naissance">Extrait d'Acte de Naissance</option>
+                      <option value="bulletin">Bulletin Scolaire</option>
+                      <option value="certificat_scolarite">Certificat de Scolarité</option>
+                      <option value="recu_paiement">Reçu de Paiement</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-bold text-orange-900 mb-1">Sélectionner le fichier (PDF ou photo) :</label>
+                    <input type="file" id="missing-file-input" required class="w-full px-3 py-2 rounded-xl border border-orange-300 text-xs bg-white focus:ring-2 focus:ring-orange-500" />
+                  </div>
+                </div>
+
+                <button type="submit" class="px-6 py-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs shadow-md transition-all flex items-center gap-2">
+                  <i class="fas fa-cloud-arrow-up"></i>
+                  <span>Transmettre le document manquant</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Detailed Summary Cards -->
+            <div id="track-details-content"></div>
+
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- 5. PAGE CONTACT                                          -->
+    <!-- ======================================================== -->
+    <div id="page-contact" class="page-container hidden">
+
+      <!-- Contact Header -->
+      <section class="bg-gradient-to-r from-navy-900 to-navy-800 text-white py-12">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Nous Contacter</span>
+          <h1 class="text-3xl sm:text-4xl font-heading font-black mt-1">Secrétariat & Renseignements</h1>
+          <p class="text-slate-300 text-xs sm:text-sm mt-2">
+            Notre équipe administrative se tient à votre disposition pour vous orienter et répondre à vos questions.
+          </p>
+        </div>
+      </section>
+
+      <section class="py-12 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Contact Coordinates & Map -->
+            <div class="lg:col-span-5 space-y-6">
+              
+              <!-- Info Cards -->
+              <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 space-y-4">
+                <h3 class="font-heading font-bold text-navy-900 text-lg border-b border-slate-100 pb-3">Coordonnées du Campus</h3>
+                
+                <div class="flex items-start gap-3.5 text-xs">
+                  <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-900 flex items-center justify-center flex-shrink-0 text-base">
+                    <i class="fas fa-location-dot"></i>
+                  </div>
+                  <div>
+                    <div class="font-bold text-slate-800">Adresse Physique</div>
+                    <div class="text-slate-500 school-address-text">Avenue de l’Excellence Académique, BP 4580, Ville</div>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3.5 text-xs">
+                  <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-900 flex items-center justify-center flex-shrink-0 text-base">
+                    <i class="fas fa-phone-volume"></i>
+                  </div>
+                  <div>
+                    <div class="font-bold text-slate-800">Téléphone & WhatsApp</div>
+                    <div class="text-slate-500 school-phone-text">+225 27 22 45 67 89 / +225 07 08 09 10 11</div>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3.5 text-xs">
+                  <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center flex-shrink-0 text-base">
+                    <i class="fas fa-envelope-open-text"></i>
+                  </div>
+                  <div>
+                    <div class="font-bold text-slate-800">Courrier Électronique</div>
+                    <div class="text-slate-500 school-email-text">contact@lycee-mandela.edu</div>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3.5 text-xs">
+                  <div class="w-9 h-9 rounded-xl bg-purple-100 text-purple-900 flex items-center justify-center flex-shrink-0 text-base">
+                    <i class="fas fa-clock"></i>
+                  </div>
+                  <div>
+                    <div class="font-bold text-slate-800">Horaires d'Ouverture du Secrétariat</div>
+                    <div class="text-slate-500">Lundi au Vendredi : 07h30 - 17h30<br>Samedi : 08h00 - 12h30</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Leaflet Map -->
+              <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200">
+                <div class="text-xs font-bold text-navy-900 uppercase mb-2 flex items-center gap-1.5">
+                  <i class="fas fa-map-location-dot text-amber-500"></i> Plan d'Accès au Campus
+                </div>
+                <div id="contact-map"></div>
+              </div>
+
+            </div>
+
+            <!-- Contact Form -->
+            <div class="lg:col-span-7">
+              <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-200">
+                <div class="border-b border-slate-100 pb-4 mb-6">
+                  <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">Formulaire de Contact</span>
+                  <h3 class="text-2xl font-heading font-black text-navy-900">Envoyez-nous un Message</h3>
+                  <p class="text-xs text-slate-500">Une réponse vous sera apportée sous 24h ouvrées.</p>
+                </div>
+
+                <form id="contact-form" class="space-y-4">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">Nom et Prénom *</label>
+                      <input type="text" id="contact-nom" required placeholder="Ex: Jean Kouamé" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-800" />
+                    </div>
+
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">Adresse Email *</label>
+                      <input type="email" id="contact-email" required placeholder="Ex: jkouame@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-800" />
+                    </div>
+
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">Téléphone</label>
+                      <input type="tel" id="contact-tel" placeholder="Ex: +225 07 12 34 56 78" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-800" />
+                    </div>
+
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">Catégorie de la demande</label>
+                      <select id="contact-cat" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-navy-800">
+                        <option value="Inscriptions">Demande relative aux Inscriptions</option>
+                        <option value="Scolarité">Vie Scolaire & Cursus</option>
+                        <option value="Internat">Internat & Restauration</option>
+                        <option value="Bourses">Bourses & Tarifs</option>
+                        <option value="Autre">Autre renseignement</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Sujet de votre message</label>
+                    <input type="text" id="contact-sujet" placeholder="Ex: Renseignement sur l'option SVT" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-800" />
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Votre message détaillé *</label>
+                    <textarea id="contact-message" required rows="5" placeholder="Décrivez votre demande en précisant si possible la classe de l'élève..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-800"></textarea>
+                  </div>
+
+                  <button type="submit" class="w-full py-4 rounded-xl bg-navy-800 hover:bg-navy-900 text-amber-400 font-heading font-black text-sm shadow-md transition-all flex items-center justify-center gap-2">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>Envoyer mon message</span>
+                  </button>
+                </form>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- FAQ Accordion -->
+          <div class="mt-16 bg-white rounded-3xl p-8 lg:p-12 shadow-sm border border-slate-200">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Foire Aux Questions</span>
+              <h3 class="text-2xl font-heading font-black text-navy-900 mt-1">Questions Fréquentes des Familles</h3>
+            </div>
+
+            <div class="space-y-3 max-w-3xl mx-auto">
+              
+              <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden">
+                <button type="button" class="faq-toggle w-full px-6 py-4 text-left font-bold text-sm text-navy-900 flex items-center justify-between bg-slate-50 hover:bg-slate-100 transition-colors">
+                  <span>Quelles sont les conditions d'admission au Lycée d'Excellence ?</span>
+                  <i class="faq-icon fas fa-chevron-down text-xs text-slate-400 transition-transform"></i>
+                </button>
+                <div class="faq-content hidden px-6 py-4 text-xs text-slate-600 bg-white leading-relaxed">
+                  L'admission est prononcée sur examen du dossier scolaire (bulletins de l'année précédente, moyenne générale minimale de 12.00/20 pour les séries générales, et avis de passage officiel de l'établissement d'origine).
+                </div>
+              </div>
+
+              <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden">
+                <button type="button" class="faq-toggle w-full px-6 py-4 text-left font-bold text-sm text-navy-900 flex items-center justify-between bg-slate-50 hover:bg-slate-100 transition-colors">
+                  <span>Comment fonctionne l'internat pour les filles et les garçons ?</span>
+                  <i class="faq-icon fas fa-chevron-down text-xs text-slate-400 transition-transform"></i>
+                </button>
+                <div class="faq-content hidden px-6 py-4 text-xs text-slate-600 bg-white leading-relaxed">
+                  L'internat dispose de deux pavillons distincts et sécurisés 24h/24. Il propose des études surveillées chaque soir de 18h30 à 21h00, une restauration complète (3 repas par jour) et un encadrement médical permanent.
+                </div>
+              </div>
+
+              <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden">
+                <button type="button" class="faq-toggle w-full px-6 py-4 text-left font-bold text-sm text-navy-900 flex items-center justify-between bg-slate-50 hover:bg-slate-100 transition-colors">
+                  <span>Quels sont les délais d'examen des candidatures ?</span>
+                  <i class="faq-icon fas fa-chevron-down text-xs text-slate-400 transition-transform"></i>
+                </button>
+                <div class="faq-content hidden px-6 py-4 text-xs text-slate-600 bg-white leading-relaxed">
+                  La commission pédagogique se réunit chaque semaine. Vous recevez un email sous 48h à 72h ouvrées et pouvez vérifier en direct l'évolution de votre statut sur la page "Suivi de dossier".
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- 6. PAGE TABLEAU DE BORD ADMINISTRATEUR (ADMIN)           -->
+    <!-- ======================================================== -->
+    <div id="page-admin" class="page-container hidden">
+
+      <!-- Admin Login View -->
+      <div id="admin-login-view" class="py-16 bg-slate-100 min-h-[600px] flex items-center justify-center">
+        <div class="max-w-md w-full mx-4 bg-white rounded-3xl p-8 shadow-2xl border border-slate-200">
+          
+          <div class="text-center mb-6">
+            <div class="w-16 h-16 rounded-2xl bg-navy-900 text-amber-400 flex items-center justify-center text-2xl mx-auto mb-3 shadow-lg">
+              <i class="fas fa-user-shield"></i>
+            </div>
+            <h2 class="text-2xl font-heading font-black text-navy-900">Espace Administration</h2>
+            <p class="text-xs text-slate-500">Accès réservé à la Direction et à la Scolarité</p>
+          </div>
+
+          <form id="admin-login-form" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Identifiant / Email</label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 text-xs">
+                  <i class="fas fa-envelope"></i>
+                </div>
+                <input type="email" id="admin-login-email" value="admin@lycee-mandela.edu" required class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-800" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Mot de passe</label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 text-xs">
+                  <i class="fas fa-lock"></i>
+                </div>
+                <input type="password" id="admin-login-pass" value="admin123" required class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-800" />
+              </div>
+            </div>
+
+            <button type="submit" id="admin-login-submit-btn" class="w-full py-3 rounded-xl bg-navy-800 hover:bg-navy-900 text-amber-400 font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+              <i class="fas fa-arrow-right-to-bracket"></i>
+              <span>Se Connecter</span>
+            </button>
+          </form>
+
+          <!-- Quick 1-Click Login Helper -->
+          <div class="pt-6 border-t border-slate-100 mt-6 text-center">
+            <button type="button" id="admin-demo-login-btn" class="text-xs font-bold text-blue-900 hover:text-amber-600 bg-blue-50 px-4 py-2 rounded-xl border border-blue-200 transition-colors w-full">
+              <i class="fas fa-key text-amber-500 mr-1"></i> Connexion Démo Immédiate (1-Clic)
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Admin Dashboard Authenticated View -->
+      <div id="admin-dashboard-view" class="hidden bg-slate-100 min-h-screen">
+        
+        <!-- Dashboard Topbar -->
+        <div class="bg-navy-900 text-white px-6 py-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-400 text-navy-900 flex items-center justify-center font-black text-lg">
+              <i class="fas fa-gauge-high"></i>
+            </div>
+            <div>
+              <h2 class="text-lg font-heading font-black">Tableau de Bord Administratif</h2>
+              <p class="text-xs text-slate-300">Session : <span id="admin-user-name" class="text-amber-400 font-bold">Direction</span></p>
+            </div>
+          </div>
+
+          <!-- Tab Selector Bar -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button data-tab="inscriptions" class="admin-nav-tab px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-navy-800 text-amber-400">
+              <i class="fas fa-folder-open mr-1.5"></i> Dossiers d'Inscriptions
+            </button>
+            <button data-tab="stats" class="admin-nav-tab px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/10 transition-all">
+              <i class="fas fa-chart-pie mr-1.5"></i> Statistiques & Graphiques
+            </button>
+            <button data-tab="announcements" class="admin-nav-tab px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/10 transition-all">
+              <i class="fas fa-bullhorn mr-1.5"></i> Actualités du Site
+            </button>
+            <button data-tab="emails" class="admin-nav-tab px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/10 transition-all">
+              <i class="fas fa-paper-plane mr-1.5"></i> Journal des Emails
+            </button>
+            <button data-tab="settings" class="admin-nav-tab px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/10 transition-all">
+              <i class="fas fa-sliders mr-1.5"></i> Paramètres
+            </button>
+            <button id="admin-logout-btn" class="px-3 py-2 rounded-xl text-xs font-bold bg-red-600/80 hover:bg-red-600 text-white ml-2">
+              <i class="fas fa-power-off"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+          <!-- TAB 1 : INSCRIPTIONS DATA TABLE -->
+          <div id="admin-view-inscriptions" class="space-y-6">
+            
+            <!-- Quick Counters Bar -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+              <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                <span class="text-[10px] uppercase font-bold text-slate-400 block">Total Dossiers</span>
+                <span id="stat-total-inscrits" class="text-xl font-heading font-black text-navy-900">0</span>
+              </div>
+
+              <div class="bg-white p-4 rounded-2xl border border-emerald-200 shadow-xs">
+                <span class="text-[10px] uppercase font-bold text-emerald-600 block">Validés (Admis)</span>
+                <span id="stat-valides" class="text-xl font-heading font-black text-emerald-700">0</span>
+              </div>
+
+              <div class="bg-white p-4 rounded-2xl border border-amber-200 shadow-xs">
+                <span class="text-[10px] uppercase font-bold text-amber-600 block">En Attente</span>
+                <span id="stat-en-attente" class="text-xl font-heading font-black text-amber-700">0</span>
+              </div>
+
+              <div class="bg-white p-4 rounded-2xl border border-orange-200 shadow-xs">
+                <span class="text-[10px] uppercase font-bold text-orange-600 block">Incomplets</span>
+                <span id="stat-incomplets" class="text-xl font-heading font-black text-orange-700">0</span>
+              </div>
+
+              <div class="bg-white p-4 rounded-2xl border border-red-200 shadow-xs">
+                <span class="text-[10px] uppercase font-bold text-red-600 block">Rejetés</span>
+                <span id="stat-rejetes" class="text-xl font-heading font-black text-red-700">0</span>
+              </div>
+
+              <div class="bg-white p-4 rounded-2xl border border-blue-200 shadow-xs">
+                <span class="text-[10px] uppercase font-bold text-blue-600 block">Frais Collectés</span>
+                <span id="stat-total-frais" class="text-xs font-black text-blue-900 truncate">0 FCFA</span>
+              </div>
+            </div>
+
+            <!-- Filter Controls & Search -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-3 flex-1 min-w-[300px]">
+                
+                <!-- Search input -->
+                <div class="relative flex-1 min-w-[200px]">
+                  <i class="fas fa-search absolute left-3 top-3 text-slate-400 text-xs"></i>
+                  <input type="text" id="admin-search-input" placeholder="Rechercher par nom, n° dossier, email..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-navy-800" />
+                </div>
+
+                <!-- Classe filter -->
+                <select id="admin-filter-classe" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:ring-2 focus:ring-navy-800">
+                  <option value="all">Toutes les classes</option>
+                  <option value="Seconde">Seconde</option>
+                  <option value="Première">Première</option>
+                  <option value="Terminale">Terminale</option>
+                </select>
+
+                <!-- Statut filter -->
+                <select id="admin-filter-statut" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:ring-2 focus:ring-navy-800">
+                  <option value="all">Tous les statuts</option>
+                  <option value="En attente">En attente</option>
+                  <option value="Validé">Validé</option>
+                  <option value="Incomplet">Incomplet</option>
+                  <option value="Rejeté">Rejeté</option>
+                </select>
+
+                <!-- Sort -->
+                <select id="admin-sort-select" class="px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-navy-800">
+                  <option value="date_desc">Plus récents d'abord</option>
+                  <option value="moyenne_desc">Meilleures moyennes</option>
+                  <option value="nom_asc">Nom alphabétique</option>
+                  <option value="date_asc">Plus anciens</option>
+                </select>
+              </div>
+
+              <!-- Export Excel Button -->
+              <div class="flex items-center gap-2">
+                <span id="admin-total-inscriptions-badge" class="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-2 rounded-xl">
+                  0 dossier(s)
+                </span>
+                <button id="admin-export-excel-btn" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-sm transition-all flex items-center gap-1.5">
+                  <i class="fas fa-file-excel"></i>
+                  <span>Exporter en Excel (.xlsx)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Inscriptions Data Table -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase tracking-wider font-bold text-[11px]">
+                      <th class="px-4 py-3">N° Dossier</th>
+                      <th class="px-4 py-3">Candidat</th>
+                      <th class="px-4 py-3">Classe & Filière</th>
+                      <th class="px-4 py-3">Moyenne</th>
+                      <th class="px-4 py-3">Paiement</th>
+                      <th class="px-4 py-3">Statut</th>
+                      <th class="px-4 py-3">Date</th>
+                      <th class="px-4 py-3 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-inscriptions-tbody" class="divide-y divide-slate-100">
+                    <!-- Loaded dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- TAB 2 : STATS & CHARTS -->
+          <div id="admin-view-stats" class="space-y-6 hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              
+              <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200">
+                <h3 class="font-heading font-bold text-navy-900 text-base mb-4 flex items-center gap-2">
+                  <i class="fas fa-chart-pie text-amber-500"></i> Répartition des Inscriptions par Filière
+                </h3>
+                <div class="h-64 relative">
+                  <canvas id="chart-filieres"></canvas>
+                </div>
+              </div>
+
+              <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200">
+                <h3 class="font-heading font-bold text-navy-900 text-base mb-4 flex items-center gap-2">
+                  <i class="fas fa-chart-simple text-blue-600"></i> Effectifs Candidats par Classe
+                </h3>
+                <div class="h-64 relative">
+                  <canvas id="chart-classes"></canvas>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- TAB 3 : ANNOUNCEMENTS CRUD -->
+          <div id="admin-view-announcements" class="space-y-6 hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              
+              <!-- New Announcement Form -->
+              <div class="lg:col-span-5 bg-white p-6 rounded-3xl shadow-sm border border-slate-200">
+                <h3 class="font-heading font-bold text-navy-900 text-base mb-4">Publier une Nouvelle Annonce</h3>
+                <form id="admin-new-announcement-form" class="space-y-4 text-xs">
+                  <div>
+                    <label class="block font-bold text-slate-700 mb-1">Titre de l'annonce *</label>
+                    <input type="text" id="ann-input-title" required placeholder="Ex: Réunion d'information pour la Seconde" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-navy-800" />
+                  </div>
+
+                  <div>
+                    <label class="block font-bold text-slate-700 mb-1">Catégorie</label>
+                    <select id="ann-input-cat" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-navy-800">
+                      <option value="Inscriptions">Inscriptions</option>
+                      <option value="Pédagogie">Pédagogie</option>
+                      <option value="Événement">Événement</option>
+                      <option value="Bourses">Bourses</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label class="block font-bold text-slate-700 mb-1">Résumé court *</label>
+                    <textarea id="ann-input-summary" rows="2" required placeholder="Résumé en 1 ou 2 phrases..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-navy-800"></textarea>
+                  </div>
+
+                  <div>
+                    <label class="block font-bold text-slate-700 mb-1">Contenu détaillé de l'annonce</label>
+                    <textarea id="ann-input-content" rows="4" placeholder="Texte complet de l'annonce..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-navy-800"></textarea>
+                  </div>
+
+                  <label class="flex items-center gap-2 font-bold text-red-600 cursor-pointer">
+                    <input type="checkbox" id="ann-input-urgent" class="rounded text-red-600" />
+                    <span>Marquer comme annonce Urgente / Prioritaire</span>
+                  </label>
+
+                  <button type="submit" class="w-full py-3 rounded-xl bg-navy-800 hover:bg-navy-900 text-amber-400 font-bold text-xs shadow-md transition-all">
+                    <i class="fas fa-plus mr-1"></i> Publier l'annonce sur le site
+                  </button>
+                </form>
+              </div>
+
+              <!-- Existing Announcements List -->
+              <div class="lg:col-span-7 space-y-3">
+                <h3 class="font-heading font-bold text-navy-900 text-base mb-2">Annonces Actuellement en Ligne</h3>
+                <div id="admin-announcements-list" class="space-y-3">
+                  <!-- Loaded dynamically -->
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- TAB 4 : EMAILS & NOTIFICATIONS LOG -->
+          <div id="admin-view-emails" class="space-y-6 hidden">
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+              <h3 class="font-heading font-bold text-navy-900 text-base mb-4 flex items-center gap-2">
+                <i class="fas fa-envelope-circle-check text-blue-600"></i> Journal des Notifications Transmises (Emails & SMS)
+              </h3>
+              <p class="text-xs text-slate-500 mb-6">Toutes les notifications automatiques générées lors des dépôts et des mises à jour de statut sont consignées ci-dessous.</p>
+              <div id="admin-emails-list" class="space-y-3">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 5 : SETTINGS -->
+          <div id="admin-view-settings" class="space-y-6 hidden">
+            <div class="max-w-2xl bg-white p-8 rounded-3xl shadow-sm border border-slate-200">
+              <h3 class="font-heading font-bold text-navy-900 text-lg mb-4">Configuration Générale du Lycée</h3>
+              <form id="admin-settings-form" class="space-y-4 text-xs">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Nom Officiel de l'Établissement</label>
+                  <input type="text" id="set-school-name" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-navy-800 font-bold" />
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block font-bold text-slate-700 mb-1">Téléphone Secrétariat</label>
+                    <input type="text" id="set-school-phone" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-navy-800" />
+                  </div>
+                  <div>
+                    <label class="block font-bold text-slate-700 mb-1">Email Officiel</label>
+                    <input type="email" id="set-school-email" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-navy-800" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Adresse Physique</label>
+                  <input type="text" id="set-school-address" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-navy-800" />
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block font-bold text-slate-700 mb-1">Frais d'Inscription (FCFA)</label>
+                    <input type="number" id="set-registration-fee" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-navy-800 font-bold" />
+                  </div>
+                  <div>
+                    <label class="block font-bold text-slate-700 mb-1">Date Limite d'Inscription</label>
+                    <input type="date" id="set-deadline-date" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-navy-800" />
+                  </div>
+                </div>
+
+                <div class="pt-4">
+                  <button type="submit" class="px-6 py-3 rounded-xl bg-navy-800 hover:bg-navy-900 text-amber-400 font-bold text-xs shadow-md transition-all">
+                    <i class="fas fa-save mr-1.5"></i> Sauvegarder les modifications
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ======================================================== -->
+  <!-- MODALS                                                   -->
+  <!-- ======================================================== -->
+
+  <!-- 1. REGISTRATION SUCCESS MODAL -->
+  <div id="registration-success-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl border border-slate-100 text-center space-y-4 animate-in fade-in zoom-in-95 duration-200">
+      
+      <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto shadow-md">
+        <i class="fas fa-circle-check"></i>
+      </div>
+
+      <div>
+        <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider">Candidature Enregistrée !</span>
+        <h3 class="text-2xl font-heading font-black text-navy-900 mt-1">Dossier Déposé avec Succès</h3>
+      </div>
+
+      <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs text-left">
+        <div class="flex items-center justify-between">
+          <span class="text-slate-500 font-medium">Votre Numéro de Dossier :</span>
+          <span id="success-tracking-number" class="font-mono font-black text-sm text-navy-900 bg-amber-100 text-amber-900 px-3 py-1 rounded-lg border border-amber-300"></span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-500 font-medium">Candidat :</span>
+          <span id="success-student-name" class="font-bold text-slate-800"></span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-500 font-medium">Classe demandée :</span>
+          <span id="success-student-class" class="font-bold text-slate-800"></span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-500 font-medium">Email notifié :</span>
+          <span id="success-student-email" class="font-semibold text-slate-800"></span>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-500 leading-relaxed">
+        Conservez précieusement ce numéro de dossier. Un accusé de réception a également été simulé et transmis à votre adresse email.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+        <button id="success-pdf-btn" class="px-4 py-3 rounded-xl bg-navy-800 hover:bg-navy-900 text-amber-400 font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2">
+          <i class="fas fa-file-pdf"></i>
+          <span>Télécharger Récépissé PDF</span>
+        </button>
+
+        <button id="success-track-btn" class="px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-navy-900 font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2">
+          <i class="fas fa-magnifying-glass"></i>
+          <span>Voir le statut en direct</span>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-center gap-4 text-xs pt-2">
+        <button id="success-copy-btn" class="text-blue-900 hover:text-amber-600 font-bold flex items-center gap-1">
+          <i class="fas fa-copy"></i> Copier le numéro
+        </button>
+        <span class="text-slate-300">•</span>
+        <button id="close-success-modal" class="text-slate-400 hover:text-slate-600 font-semibold">
+          Fermer
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 2. ANNOUNCEMENT DETAILS MODAL -->
+  <div id="announcement-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-xl w-full shadow-2xl border border-slate-100 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <span id="modal-ann-category" class="text-xs font-bold px-3 py-1 rounded-full bg-blue-100 text-blue-900"></span>
+          <span id="modal-ann-date" class="text-xs text-slate-400 font-medium"></span>
+        </div>
+        <button id="close-ann-modal" class="text-slate-400 hover:text-slate-600 p-2"><i class="fas fa-times text-lg"></i></button>
+      </div>
+
+      <h3 id="modal-ann-title" class="text-xl font-heading font-black text-navy-900"></h3>
+      <div id="modal-ann-content" class="text-sm text-slate-600 leading-relaxed max-h-96 overflow-y-auto pr-2"></div>
+    </div>
+  </div>
+
+  <!-- 3. ADMIN DOSSIER DETAIL MODAL -->
+  <div id="admin-dossier-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-3xl w-full shadow-2xl border border-slate-100 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
+        <h3 class="text-lg font-heading font-black text-navy-900 flex items-center gap-2">
+          <i class="fas fa-folder-open text-amber-500"></i> Examen Pédagogique du Dossier
+        </h3>
+        <button onclick="AdminModule.closeDossierModal()" class="text-slate-400 hover:text-slate-600 p-2"><i class="fas fa-times text-lg"></i></button>
+      </div>
+
+      <div id="admin-dossier-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- FOOTER                                                   -->
+  <!-- ======================================================== -->
+  <footer class="bg-navy-900 text-white border-t border-white/10 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-12 border-b border-white/10">
+        
+        <!-- Col 1: Lycée Brand & Motto -->
+        <div class="space-y-4">
+          <div class="flex items-center space-x-3">
+            <img src="/images/logo.svg" alt="Logo Lycée" class="w-12 h-12" />
+            <div>
+              <div class="font-heading font-black text-white text-base leading-tight">LYCÉE D'EXCELLENCE</div>
+              <div class="text-xs font-bold text-amber-400 tracking-wider">NELSON MANDELA</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Établissement d'enseignement secondaire général et technologique de référence. Formation aux carrières scientifiques, littéraires et managériales.
+          </p>
+          <div class="text-xs text-amber-400 font-semibold italic">
+            "Scientia - Virtus - Excellentia"
+          </div>
+        </div>
+
+        <!-- Col 2: Navigation Rapide -->
+        <div>
+          <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4 text-amber-400">Navigation Rapide</h4>
+          <ul class="space-y-2 text-xs text-slate-300">
+            <li><button data-route="home" class="hover:text-amber-400 transition-colors">Page d'Accueil</button></li>
+            <li><button data-route="about" class="hover:text-amber-400 transition-colors">À Propos & Filières</button></li>
+            <li><button data-route="register" class="hover:text-amber-400 transition-colors font-bold text-amber-300">Inscription en Ligne 2026</button></li>
+            <li><button data-route="tracking" class="hover:text-amber-400 transition-colors">Suivi de Dossier en Direct</button></li>
+            <li><button data-route="contact" class="hover:text-amber-400 transition-colors">Contact & Plan d'Accès</button></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Filières -->
+        <div>
+          <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4 text-amber-400">Filières & Séries</h4>
+          <ul class="space-y-2 text-xs text-slate-300">
+            <li>Seconde Générale & Technologique</li>
+            <li>Première & Terminale S (Scientifique)</li>
+            <li>Première & Terminale L (Littéraire)</li>
+            <li>Première & Terminale SES (Économie)</li>
+            <li>Première & Terminale STI2D / STMG</li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Contacts & Secrétariat -->
+        <div>
+          <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4 text-amber-400">Secrétariat des Admissions</h4>
+          <ul class="space-y-2.5 text-xs text-slate-300">
+            <li class="flex items-start gap-2"><i class="fas fa-map-marker-alt text-amber-400 mt-0.5"></i> <span class="school-address-text">Avenue de l’Excellence Académique</span></li>
+            <li class="flex items-center gap-2"><i class="fas fa-phone text-amber-400"></i> <span class="school-phone-text">+225 27 22 45 67 89</span></li>
+            <li class="flex items-center gap-2"><i class="fas fa-envelope text-amber-400"></i> <span class="school-email-text">contact@lycee-mandela.edu</span></li>
+            <li class="pt-2">
+              <button data-route="admin" class="text-xs text-slate-400 hover:text-amber-400 flex items-center gap-1.5 transition-colors">
+                <i class="fas fa-lock text-amber-400"></i> Espace Administration réservé
+              </button>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Copyright -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+        <div>
+          &copy; 2026 Lycée d'Excellence Nelson Mandela. Tous droits réservés.
+        </div>
+        <div class="flex items-center space-x-6 text-slate-400">
+          <span>Protection des données (RGPD)</span>
+          <span>•</span>
+          <span>Règlement intérieur</span>
+          <span>•</span>
+          <span>Portail Numérique</span>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- App JavaScript Modules -->
+  <script src="/js/app.js"></script>
+  <script src="/js/home.js"></script>
+  <script src="/js/about.js"></script>
+  <script src="/js/register.js"></script>
+  <script src="/js/tracking.js"></script>
+  <script src="/js/contact.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
