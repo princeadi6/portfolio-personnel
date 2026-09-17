@@ -1,152 +1,307 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio de K. Richard Adinessi, développeur créatif spécialisé en design UI/UX, développement web et mobile.">
+    <meta name="theme-color" content="#12262a">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./style.css">
-    <title>portfolio-adinessi</title>
+    <title>BK Creative — K. Richard Adinessi</title>
 </head>
 <body>
-    <section class="section">
-       <div class="icon">
-        <img src="" alt="icon">
-       </div> 
-        <div class="creative">
-        <nav class="nav">
-            <a href="#BK Creative" class="bk">BK Creative</a>
-            <a href="#A propos">A propos</a>
-            <a href="#Services">services</a>
-            <a href="#MES Realisations">Mes realisations</a>
-            <a href="#Mes competences">Mes competences</a>
-            <a href="#blog">Blog</a>
-            <button><a href="#projet" style="color: violet;"></a>Discutons de ton projet</button>
-        </nav>
-        <div class="creative">
-        
-            <p>Creative Developper</p>
-        <h2>Bienvenue,Je suis <br><span>K. Richard ADINESSI</span></h2>
-        <p>Explorez mes realisations et plongez dans des <br>
-        experiences digitales concues pour inspirer,seduire et <br>offrire des solutions digitales a chaque projet.</p></div>
-            <button class="button">Mon CV</button>
-            <button class="button">Mes realisations</button></div>
-            
-            <div>
-                <img src="./images/Gemini_Generated_Image_cai44tcai44tcai4.png" class="imga" width="150px" title="salut, je m'appele aussi princeadi
-                 j'adore jouer aux echecs et toi?"  alt="prince">
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#accueil" aria-label="BK Creative, accueil">
+                <span class="brand-mark">BK</span>
+                <span class="brand-name">BK <b>CREATIVE</b></span>
+            </a>
+
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">
+                <span class="sr-only">Ouvrir le menu</span>
+                <span></span><span></span>
+            </button>
+
+            <nav class="main-nav" id="main-navigation" aria-label="Navigation principale">
+                <a class="nav-link active" href="#accueil">Accueil</a>
+                <a class="nav-link" href="#a-propos">À propos</a>
+                <a class="nav-link" href="#services">Services</a>
+                <a class="nav-link" href="#realisations">Réalisations</a>
+                <a class="nav-link" href="#competences">Compétences</a>
+                <a class="nav-cta" href="#contact">Parlons projet <span aria-hidden="true">↗</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="contenu">
+        <section class="hero" id="accueil" aria-labelledby="hero-title">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <p class="eyebrow"><span class="eyebrow-dot"></span> Portfolio personnel · 2024—25</p>
+                    <h1 id="hero-title">Des idées claires.<br><em>Des expériences</em><br>qui restent.</h1>
+                    <p class="hero-intro">Je suis <strong>K. Richard Adinessi</strong>, développeur créatif. Je donne vie à des produits digitaux utiles, élégants et pensés pour les personnes qui les utilisent.</p>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="#realisations">Voir mes projets <span aria-hidden="true">↗</span></a>
+                        <a class="text-link" href="#a-propos">En savoir plus <span aria-hidden="true">↓</span></a>
+                    </div>
+                    <div class="hero-note">
+                        <span class="status-dot"></span>
+                        <span>Disponible pour de nouvelles collaborations</span>
+                    </div>
+                </div>
+
+                <div class="hero-visual" aria-label="Portrait de K. Richard Adinessi">
+                    <div class="visual-shape visual-shape-one" aria-hidden="true"></div>
+                    <div class="visual-shape visual-shape-two" aria-hidden="true"></div>
+                    <div class="portrait-frame">
+                        <img src="./images/Gemini_Generated_Image_cai44tcai44tcai4.png" alt="K. Richard Adinessi, développeur créatif" fetchpriority="high">
+                        <div class="portrait-label"><span>01</span><span>Design<br>&amp; code</span></div>
+                    </div>
+                    <div class="floating-card floating-card-top"><span class="sparkle">✦</span> Créatif<br><b>par nature</b></div>
+                    <div class="floating-card floating-card-bottom"><span class="mini-avatar">KR</span><span>Basé à<br><b>Abomey-Calavi</b></span></div>
+                </div>
             </div>
-    
-        
-    
-    </section>
-    <section class="moi">
-        <h2 class="h2">A propos de moi</h2>
-        <p class="p">je suis passionne par le developpement d'application web et mobiles, avec un oeil attentif pour le <br>
-        design UI/UX et l'experience utilisateur. J'aime transforme des idees en solutions digitales concretes <br>
-    et creer des experiences interactives qui captivent et inspirent.Collaborons pour construire ensemble <br>
-l'avenir du numerique et donner vie a vos projets.</p>
-<div class="competences">
-    <p class="blanc"><strong class="m">50+</strong> <br> projet realises</p>
-    <p class="blanc"><strong class="m">5+</strong> <br> annees d'experience</p>
-    <p class="blanc"><strong class="m">30+</strong> <br> clients satisfais</p>
-</div>
-</section>
-
-    <section class="prince">
-        <h2 class="h2">services</h2>
-        <p class="me">Transformons vos idees en solutions concretes! je vous accompagnes dans la creation d'applications <br>
-        web et mobile,de disigns attractifs et de projet numeriques performants, concus pour captiver vos <br>utilisateurs</p>
-        <div class="service">
-        
-
-        <p><img class="imgs" src="./images/star.png" alt="stard"><br> <strong >Design</strong> <br>je suis specialiste dans le Disign <br> UI/UX pour le web et le mobile,en <br> 
-            creant des interfaces attrayantes <br>,intuitives et centre sur <br> l'utilisateurs
-        </p>
-        <P><img class="imgs" src="images/venn-diagram.png" alt="circle"><br><strong >Developpement Web</strong> <br>
-
-            <br>je concois et developpe des sites <br>web performants et adaptes aux <br>besoins de vos utilisateurs</p>
-        <p><img class="imgs" src="./images/venn-diagram (1).png" alt="venn"><br><strong >Developpement Mobile</strong><br>
-             <br>je cree des applications mobiles <br>
-            fluides et intuitives pour android <br>et IOS,repondant aux exigences modernes</p>
-        </div>
+            <div class="scroll-cue" aria-hidden="true"><span></span> Défiler pour explorer</div>
         </section>
-    </section>
-    <section class="justin">
-        <h2 class="h2">Mes realisations</h2>
-        <p>Decouvrez quelques-uns de mes projets recents,ou disign,technologie,et creativite se rencontrent <br>
-        pour donner vie a des experiences digitales uniques.</p>
-        <div class="a">
-         <p>  <img src="./images/image.png"e-learn> <br>
-            <strong class="n">Plateforme E-learning</strong> <br>
-            design web/Developpement web<hr></p>
-           <p> <img src="./images/travel.webp" alt="travel"> <br>
-            <strong class="n">Travel App</strong> <br>
-            Developpement Mobile/App design </p><hr>
-           <p> <img src="./images/lan pa.webp"  alt="landng"> <br>
-            <strong class="n">Landing Pages</strong> <br>
-            Web Design</p><hr>
 
-        </div>
-        <div class="b">
-            <p><img src="./images/fourni.webp" alt="fourniture">
-        <strong class="n">Fourniture Mobile App</strong> <br>
-            App design/developpement mobile</p><hr>
-            <p><img src="./images/coffe house.webp" alt="coffe">
-            <strong class="n">Coffe House Landing Page </strong> <br>
-            Web Design</p><hr>
-        <p><img src="./images/home.webp" alt="home">
-            <strong class="n">Home services Page </strong> <br>
-            Web design/Developpement <br> Web</p><hr>
-        
-        
-        
-        </div>
-    
-    
-        <h2 class="h2">Mes Competences</h2>
-        <p>Voici un apercu de mes competences techniques et creatives,acquises au fil de mes projets en <br>
-        developpent web, mobile et design digital</p>
+        <section class="logo-strip" aria-label="Domaines d'expertise">
+            <div class="container logo-strip-inner">
+                <span class="strip-label">J'aime construire</span>
+                <div class="strip-items">
+                    <span><i>✦</i> Interfaces utiles</span>
+                    <span><i>✦</i> Expériences fluides</span>
+                    <span><i>✦</i> Produits mémorables</span>
+                </div>
+            </div>
+        </section>
 
-        <div class="t">
-            <h4>Developpement Web <br> <img src="" alt=""></h4>
-            <h4>Developpement Mobile <br> <img src="" alt=""></h4>
-            <h4>Figma <br> <img src="" alt=""></h4><hr>
-            <H4>Formation <br> <img src="" alt=""></H4>
-            <H4> Creation de contenu <br> <img src="" alt=""></H4>
-            <H4>Communication <br> <img src="" alt=""></H4>
+        <section class="about section" id="a-propos" aria-labelledby="about-title">
+            <div class="container about-grid">
+                <div class="section-index"><span>01</span><i></i><span>À propos</span></div>
+                <div class="about-content">
+                    <div class="section-heading">
+                        <p class="kicker">L'humain avant la technologie</p>
+                        <h2 id="about-title">Créer du sens,<br><em>pas seulement du style.</em></h2>
+                    </div>
+                    <div class="about-text">
+                        <p>Je conçois des interfaces qui rendent les choses plus simples. À la croisée du design et du développement, je transforme une intention en expérience digitale concrète — de la première esquisse jusqu'au dernier pixel.</p>
+                        <p>Curieux et attentif aux détails, j'aime comprendre un besoin, trouver l'idée juste et la construire avec soin. Chaque projet est une occasion de faire mieux, plus clairement.</p>
+                        <a class="arrow-link" href="#contact">Travaillons ensemble <span aria-hidden="true">↗</span></a>
+                    </div>
+                </div>
+                <div class="about-stats">
+                    <div class="stat"><strong>50<span>+</span></strong><small>projets réalisés</small></div>
+                    <div class="stat"><strong>5<span>+</span></strong><small>années d'expérience</small></div>
+                    <div class="stat"><strong>30<span>+</span></strong><small>clients accompagnés</small></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="services section section-light" id="services" aria-labelledby="services-title">
+            <div class="container">
+                <div class="section-topline"><span>02 — Expertise</span><span>Ce que je fais de mieux</span></div>
+                <div class="services-heading">
+                    <div>
+                        <p class="kicker">Du concept au produit</p>
+                        <h2 id="services-title">Une vision globale,<br><em>un résultat cohérent.</em></h2>
+                    </div>
+                    <p class="section-lead">Un accompagnement sur mesure pour transformer vos idées en expériences digitales belles, intuitives et performantes.</p>
+                </div>
+                <div class="services-grid">
+                    <article class="service-card service-card-featured">
+                        <div class="card-number">01</div>
+                        <div class="service-icon icon-orange" aria-hidden="true">↗</div>
+                        <h3>Design UI/UX</h3>
+                        <p>Des interfaces lisibles et désirables, pensées pour offrir une expérience naturelle à chaque étape.</p>
+                        <ul><li>Recherche &amp; parcours</li><li>Wireframes &amp; prototypes</li><li>Design systems</li></ul>
+                        <a class="card-link" href="#realisations" aria-label="Voir les projets de design UI UX">Voir les projets <span aria-hidden="true">↗</span></a>
+                    </article>
+                    <article class="service-card">
+                        <div class="card-number">02</div>
+                        <div class="service-icon icon-blue" aria-hidden="true">&lt;/&gt;</div>
+                        <h3>Développement web</h3>
+                        <p>Des sites rapides, responsives et accessibles, qui donnent envie d'aller plus loin.</p>
+                        <ul><li>Front-end moderne</li><li>Sites vitrines</li><li>Intégration responsive</li></ul>
+                        <a class="card-link" href="#realisations" aria-label="Voir les projets de développement web">Voir les projets <span aria-hidden="true">↗</span></a>
+                    </article>
+                    <article class="service-card">
+                        <div class="card-number">03</div>
+                        <div class="service-icon icon-green" aria-hidden="true">⌁</div>
+                        <h3>Développement mobile</h3>
+                        <p>Des applications fluides et intuitives qui accompagnent les utilisateurs partout.</p>
+                        <ul><li>Applications mobiles</li><li>Prototypage fonctionnel</li><li>Expérience multiplateforme</li></ul>
+                        <a class="card-link" href="#realisations" aria-label="Voir les projets de développement mobile">Voir les projets <span aria-hidden="true">↗</span></a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="work section" id="realisations" aria-labelledby="work-title">
+            <div class="container">
+                <div class="section-topline"><span>03 — Sélection</span><span>Quelques projets choisis</span></div>
+                <div class="work-heading">
+                    <div>
+                        <p class="kicker">Des idées devenues réelles</p>
+                        <h2 id="work-title">Mes réalisations<br><em>récentes.</em></h2>
+                    </div>
+                    <div class="filter-group" role="group" aria-label="Filtrer les projets">
+                        <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">Tout voir</button>
+                        <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web</button>
+                        <button class="filter-button" type="button" data-filter="mobile" aria-pressed="false">Mobile</button>
+                        <button class="filter-button" type="button" data-filter="design" aria-pressed="false">Design</button>
+                    </div>
+                </div>
+
+                <div class="projects-grid">
+                    <article class="project-card project-large" data-category="web design">
+                        <a class="project-image" href="#contact" aria-label="En savoir plus sur le projet eLearning">
+                            <img src="./images/image.png" alt="Illustration de la plateforme eLearning" loading="lazy">
+                            <span class="project-arrow" aria-hidden="true">↗</span>
+                        </a>
+                        <div class="project-meta"><span>01 / 06</span><span>2024</span></div>
+                        <h3>Plateforme eLearning</h3>
+                        <p>Design d'interface · Direction artistique</p>
+                    </article>
+                    <article class="project-card" data-category="mobile design">
+                        <a class="project-image" href="#contact" aria-label="En savoir plus sur le projet Travel App">
+                            <img src="./images/travel.webp" alt="Maquettes de l'application Travel App" loading="lazy">
+                            <span class="project-arrow" aria-hidden="true">↗</span>
+                        </a>
+                        <div class="project-meta"><span>02 / 06</span><span>2024</span></div>
+                        <h3>Travel App</h3>
+                        <p>Application mobile · UI design</p>
+                    </article>
+                    <article class="project-card" data-category="web design">
+                        <a class="project-image" href="#contact" aria-label="En savoir plus sur le projet de landing page">
+                            <img src="./images/lan pa.webp" alt="Aperçu d'une landing page" loading="lazy">
+                            <span class="project-arrow" aria-hidden="true">↗</span>
+                        </a>
+                        <div class="project-meta"><span>03 / 06</span><span>2023</span></div>
+                        <h3>Newsletter platform</h3>
+                        <p>Landing page · Design web</p>
+                    </article>
+                    <article class="project-card" data-category="mobile web">
+                        <a class="project-image" href="#contact" aria-label="En savoir plus sur le projet Fourniture Mobile App">
+                            <img src="./images/fourni.webp" alt="Maquettes de l'application Fourniture" loading="lazy">
+                            <span class="project-arrow" aria-hidden="true">↗</span>
+                        </a>
+                        <div class="project-meta"><span>04 / 06</span><span>2023</span></div>
+                        <h3>Fourniture Mobile App</h3>
+                        <p>Application mobile · Développement</p>
+                    </article>
+                    <article class="project-card project-wide" data-category="web design">
+                        <a class="project-image" href="#contact" aria-label="En savoir plus sur le projet Coffee House">
+                            <img src="./images/coffe house.webp" alt="Design de la landing page Coffee House" loading="lazy">
+                            <span class="project-arrow" aria-hidden="true">↗</span>
+                        </a>
+                        <div class="project-meta"><span>05 / 06</span><span>2023</span></div>
+                        <h3>Coffee House</h3>
+                        <p>Identité digitale · Web design</p>
+                    </article>
+                    <article class="project-card project-wide" data-category="web">
+                        <a class="project-image" href="#contact" aria-label="En savoir plus sur le projet Home Services">
+                            <img src="./images/home.webp" alt="Aperçu du site Home Services" loading="lazy">
+                            <span class="project-arrow" aria-hidden="true">↗</span>
+                        </a>
+                        <div class="project-meta"><span>06 / 06</span><span>2023</span></div>
+                        <h3>Home Services</h3>
+                        <p>Site web · Expérience utilisateur</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="skills section section-dark" id="competences" aria-labelledby="skills-title">
+            <div class="container skills-grid">
+                <div class="section-index"><span>04</span><i></i><span>Compétences</span></div>
+                <div class="skills-intro">
+                    <p class="kicker">Boîte à outils</p>
+                    <h2 id="skills-title">La curiosité<br><em>comme moteur.</em></h2>
+                    <p>Je combine réflexion, sens du détail et culture produit pour créer des solutions qui fonctionnent aussi bien qu'elles se regardent.</p>
+                </div>
+                <div class="skills-list">
+                    <div class="skill-row"><span>01</span><b>UI / UX Design</b><em>Figma · Prototypage</em></div>
+                    <div class="skill-row"><span>02</span><b>Front-end</b><em>HTML · CSS · JavaScript</em></div>
+                    <div class="skill-row"><span>03</span><b>Mobile</b><em>Conception · Expérience</em></div>
+                    <div class="skill-row"><span>04</span><b>Création de contenu</b><em>Stratégie · Communication</em></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact section" id="contact" aria-labelledby="contact-title">
+            <div class="container contact-grid">
+                <div class="contact-copy">
+                    <p class="kicker">05 — Contact</p>
+                    <h2 id="contact-title">Un projet en tête ?<br><em>Faisons-le exister.</em></h2>
+                    <p>Une idée, une question ou simplement envie d'échanger ? Ma boîte mail est ouverte.</p>
+                    <a class="contact-mail" href="mailto:bonjour@bkcreative.studio">bonjour@bkcreative.studio <span aria-hidden="true">↗</span></a>
+                    <div class="social-links" aria-label="Réseaux sociaux">
+                        <a href="#contact">LinkedIn <span aria-hidden="true">↗</span></a>
+                        <a href="#contact">Behance <span aria-hidden="true">↗</span></a>
+                        <a href="#contact">Instagram <span aria-hidden="true">↗</span></a>
+                    </div>
+                </div>
+                <form class="contact-form" action="mailto:bonjour@bkcreative.studio" method="post" enctype="text/plain">
+                    <label for="name">Votre nom</label>
+                    <input id="name" name="Nom" type="text" placeholder="Comment vous appelez-vous ?" required>
+                    <label for="email">Votre email</label>
+                    <input id="email" name="Email" type="email" placeholder="vous@exemple.com" required>
+                    <label for="message">Votre message</label>
+                    <textarea id="message" name="Message" rows="4" placeholder="Parlez-moi de votre projet..." required></textarea>
+                    <button class="button button-primary" type="submit">Envoyer le message <span aria-hidden="true">↗</span></button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-top">
+            <a class="brand" href="#accueil" aria-label="Retour à l'accueil">
+                <span class="brand-mark">BK</span>
+                <span class="brand-name">BK <b>CREATIVE</b></span>
+            </a>
+            <p>© 2025 K. Richard Adinessi. Fait avec intention.</p>
+            <a class="back-top" href="#accueil">Retour en haut <span aria-hidden="true">↑</span></a>
         </div>
-    </section>
-    <section class="adi">
-        <h2 class="h2">Temoignages</h2>
-        <p></p>
-        <div>
-            <img src="" alt="">
-            <p></p>
-        </div>
-    
-    
-        <h2 class="h2">Contactez-nous</h2>
-        <P></P>
-        <address>
-            <a href=""></a>
-            <a href=""></a>
-            <iframe src="" frameborder="0"></iframe>
-        </address>
-        <img src="" alt="">
-        <img src="" alt="">
-        <img src="" alt="">
-        <img src="" alt="">
-        <form action=""></form>
-    </section>
-    <section class="bot">
-        <nav>
-            <a href="#A propos">A propos</a>
-            <a href="Services">Services</a>
-            <a href="BK Creative">BK Creative</a>
-            <a href="Mes Realisations">Mes Realisations</a>
-            <a href="Blog">Blog</a>
-        </nav>
-        <P>Suivez-moi sur les reseaux sociaux</P>
-    </section>
-    
+    </footer>
+
+    <script>
+        const navToggle = document.querySelector('.nav-toggle');
+        const navigation = document.querySelector('.main-nav');
+        const navLinks = document.querySelectorAll('.main-nav a');
+
+        navToggle.addEventListener('click', () => {
+            const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+            navToggle.setAttribute('aria-expanded', String(!isOpen));
+            navigation.classList.toggle('is-open', !isOpen);
+        });
+
+        navLinks.forEach((link) => link.addEventListener('click', () => {
+            navToggle.setAttribute('aria-expanded', 'false');
+            navigation.classList.remove('is-open');
+        }));
+
+        const filterButtons = document.querySelectorAll('.filter-button');
+        const projects = document.querySelectorAll('.project-card');
+
+        filterButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                const filter = button.dataset.filter;
+                filterButtons.forEach((item) => {
+                    const selected = item === button;
+                    item.classList.toggle('active', selected);
+                    item.setAttribute('aria-pressed', String(selected));
+                });
+                projects.forEach((project) => {
+                    const matches = filter === 'all' || project.dataset.category.includes(filter);
+                    project.hidden = !matches;
+                });
+            });
+        });
+    </script>
 </body>
-</htm    
+</html>
